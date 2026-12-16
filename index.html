@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>KalbarHunian — Portfolio Agen Properti Pontianak &amp; Kalbar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS — VIVID AZURE & SOFT SKY GLASS (MOBILE-APP SHELL)
+           ===================================================================== */
+        :root {
+            --azure: #1456F0;
+            --azure-mid: #2563EB;
+            --azure-deep: #0B3EC0;
+            --sky: #0EA5E9;
+            --navy: #0B1B3A;
+            --slate: #4F6484;
+            --canvas: #F3F7FD;
+            --surface: #FFFFFF;
+            --tinted: #F5F9FF;
+            --border-soft: rgba(20, 86, 240, 0.12);
+            --shadow-soft: 0 10px 28px -10px rgba(20, 86, 240, 0.14);
+            --shadow-float: 0 16px 38px -10px rgba(11, 62, 192, 0.24);
+            --wa-start: #10B981;
+            --wa-end: #0E9F6E;
+            --spring: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        .hidden { display: none !important; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: var(--canvas);
+            background-image:
+                radial-gradient(circle at 12% 4%, rgba(14, 165, 233, 0.15), transparent 40%),
+                radial-gradient(circle at 88% 10%, rgba(20, 86, 240, 0.12), transparent 42%),
+                radial-gradient(circle at 50% 92%, rgba(56, 189, 248, 0.09), transparent 46%);
+            background-attachment: fixed;
+            color: var(--navy);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+        .app-shell { width: 100%; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+        .glass-bar {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.94);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .glass-bottom-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(20, 86, 240, 0.15);
+            box-shadow: var(--shadow-float);
+        }
+
+        .hero-mesh {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.40), transparent 50%),
+                radial-gradient(circle at 10% 90%, rgba(14, 165, 233, 0.32), transparent 52%),
+                linear-gradient(135deg, #1456F0 0%, #2563EB 48%, #0B3EC0 100%);
+            box-shadow: 0 18px 42px -14px rgba(20, 86, 240, 0.42);
+        }
+
+        .bento-card {
+            border-radius: 22px;
+            transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), border-color 0.22s ease;
+        }
+        .bento-card:active { transform: scale(0.97); }
+
+        .prop-card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s var(--spring), box-shadow 0.3s var(--spring), border-color 0.22s ease;
+        }
+        .prop-card:hover { border-color: rgba(20, 86, 240, 0.26); }
+
+        .tactile {
+            transition: transform 0.2s var(--spring), background-color 0.2s ease, color 0.2s ease;
+            cursor: pointer;
+        }
+        .tactile:active { transform: scale(0.97); }
+
+        .btn-azure {
+            background: linear-gradient(135deg, var(--azure) 0%, var(--azure-deep) 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px -6px rgba(20, 86, 240, 0.44);
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, var(--wa-start) 0%, var(--wa-end) 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px -6px rgba(14, 159, 110, 0.42);
+        }
+
+        .soft-input {
+            background: var(--tinted);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            color: var(--navy);
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .soft-input:focus {
+            outline: none;
+            background: #FFFFFF;
+            border-color: var(--azure);
+            box-shadow: 0 0 0 4px rgba(20, 86, 240, 0.11);
+        }
+
+        @keyframes viewSpringIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .view-enter { animation: viewSpringIn 0.32s var(--spring) forwards; }
+
+        @keyframes sheetUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sheet-enter { animation: sheetUp 0.34s var(--spring) forwards; }
+
+        @keyframes pinShake {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-7px); }
+            50% { transform: translateX(7px); }
+        }
+        .pin-shake { animation: pinShake 0.32s ease-in-out; }
+
+        .snap-x-smooth {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .snap-slide { flex: 0 0 100%; width: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+        .snap-card { scroll-snap-align: start; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .lb-zoomed { transform: scale(2); cursor: zoom-out; }
+
+        .bnav-item {
+            border-radius: 999px;
+            transition: color 0.22s var(--spring), background-color 0.24s var(--spring), transform 0.18s var(--spring);
+        }
+        .bnav-item.active { background: rgba(20, 86, 240, 0.12); color: var(--azure); }
+        .bnav-item:active { transform: scale(0.95); }
+    </style>
+</head>
+<body class="pb-28">
+
+    <!-- ==================== FLOATING GLASS TOP HEADER ==================== -->
+    <header class="sticky top-0 z-30 px-3 pt-3 pb-2">
+        <div class="app-shell glass-bar rounded-full px-3.5 py-2 flex items-center justify-between gap-2">
+            <button type="button" data-action="nav" data-view="home"
+                    class="tactile flex items-center gap-2.5 pl-0.5 pr-2 py-1 rounded-full min-w-0">
+                <span class="w-8 h-8 rounded-full btn-azure flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>
+                    </svg>
+                </span>
+                <span id="hdr-brand" class="font-display font-bold text-[15px] tracking-tight truncate" style="color: var(--navy);">KalbarHunian</span>
+            </button>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-action="share-portfolio"
+                        class="tactile px-3.5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 bg-[#EAF2FF] hover:bg-[#DCEAFF]"
+                        style="color: var(--azure);">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+                    </svg>
+                    <span>Bagikan</span>
+                </button>
+                <a id="hdr-wa-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Bisnis"
+                   class="tactile btn-wa w-9 h-9 rounded-full flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== VIEW 1: BERANDA (BENTO-HUB) ==================== -->
+    <main id="view-home" class="app-shell px-4 pt-2 pb-6 space-y-5 view-enter">
+        <!-- Agent Profile Hero -->
+        <section class="hero-mesh rounded-[24px] p-5 text-white relative overflow-hidden">
+            <div class="flex items-start gap-3.5">
+                <div id="home-avatar" class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white/40 bg-white/15 shrink-0 flex items-center justify-center shadow-md"></div>
+                <div class="min-w-0 flex-1">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-medium mb-1">
+                        <svg class="w-3.5 h-3.5 text-[#38BDF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        <span>Agen Terverifikasi &bull; Kalbar</span>
+                    </div>
+                    <h1 id="home-name" class="font-display font-bold text-2xl leading-tight truncate">Rizky Hidayat</h1>
+                    <p id="home-sub" class="text-xs text-white/85 mt-0.5 truncate">Agen Freelancer Perumahan Pontianak &amp; Kalbar</p>
+                </div>
+            </div>
+            <p id="home-bio" class="text-[13px] leading-relaxed text-white/90 mt-3.5"></p>
+
+            <div class="grid grid-cols-3 gap-2 mt-4">
+                <div class="rounded-2xl bg-white/15 border border-white/20 px-2.5 py-2.5 text-center">
+                    <p id="stat-total" class="font-display font-bold text-lg leading-none">12</p>
+                    <p class="text-[11px] text-white/85 mt-1">Total Unit</p>
+                </div>
+                <div class="rounded-2xl bg-white/15 border border-white/20 px-2.5 py-2.5 text-center">
+                    <p id="stat-subsidi" class="font-display font-bold text-lg leading-none">6</p>
+                    <p class="text-[11px] text-white/85 mt-1">Subsidi</p>
+                </div>
+                <div class="rounded-2xl bg-white/15 border border-white/20 px-2.5 py-2.5 text-center">
+                    <p id="stat-komersil" class="font-display font-bold text-lg leading-none">6</p>
+                    <p class="text-[11px] text-white/85 mt-1">Komersil</p>
+                </div>
+            </div>
+
+            <div class="mt-4 space-y-2.5">
+                <a id="home-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="tactile btn-wa w-full py-3 px-4 rounded-full text-xs font-bold inline-flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+                    <span>Chat WhatsApp Bisnis Sekarang</span>
+                </a>
+                <button type="button" data-action="jump-search"
+                        class="tactile w-full py-2.5 px-3.5 rounded-full bg-white/15 hover:bg-white/20 border border-white/25 text-white/90 text-xs flex items-center gap-2 text-left">
+                    <svg class="w-4 h-4 shrink-0 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <span class="truncate">Cari nama perumahan, tipe, atau wilayah...</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Bento Grid -->
+        <section class="grid grid-cols-2 gap-3">
+            <button type="button" data-action="open-catalog" data-filter="subsidi"
+                    class="bento-card tactile text-left p-4 text-white"
+                    style="background: linear-gradient(145deg, #0EA5E9 0%, #0284C7 100%); box-shadow: 0 12px 26px -10px rgba(2,132,199,0.42);">
+                <div class="flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
+                    <span id="bento-cnt-sub" class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">6 Unit</span>
+                </div>
+                <h2 class="font-display font-bold text-base mt-3.5 leading-tight">KPR Subsidi</h2>
+                <p class="text-[11px] text-white/85 mt-0.5">Cicilan flat pemerintah</p>
+            </button>
+
+            <button type="button" data-action="open-catalog" data-filter="komersil"
+                    class="bento-card tactile text-left p-4 text-white"
+                    style="background: linear-gradient(145deg, #1456F0 0%, #0B3EC0 100%); box-shadow: 0 12px 26px -10px rgba(20,86,240,0.42);">
+                <div class="flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01"/></svg>
+                    </span>
+                    <span id="bento-cnt-kom" class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">6 Unit</span>
+                </div>
+                <h2 class="font-display font-bold text-base mt-3.5 leading-tight">Komersil &amp; Cluster</h2>
+                <p class="text-[11px] text-white/85 mt-0.5">Hunian strategis modern</p>
+            </button>
+
+            <button type="button" data-action="nav" data-view="regions"
+                    class="bento-card tactile text-left p-4 bg-white border border-[rgba(20,86,240,0.12)] flex items-center gap-3"
+                    style="box-shadow: var(--shadow-soft);">
+                <span class="w-9 h-9 rounded-xl bg-[#EAF2FF] flex items-center justify-center shrink-0" style="color: var(--azure);">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div class="min-w-0">
+                    <p class="font-display font-bold text-sm leading-tight truncate">19 Wilayah Kalbar</p>
+                    <p class="text-[11px] mt-0.5 truncate" style="color: var(--slate);">Pontianak &amp; Kab/Kota</p>
+                </div>
+            </button>
+
+            <button type="button" data-action="open-catalog" data-filter="ready"
+                    class="bento-card tactile text-left p-4 bg-white border border-[rgba(20,86,240,0.12)] flex items-center gap-3"
+                    style="box-shadow: var(--shadow-soft);">
+                <span class="w-9 h-9 rounded-xl bg-[#ECFDF5] text-[#0E9F6E] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </span>
+                <div class="min-w-0">
+                    <p class="font-display font-bold text-sm leading-tight truncate">Ready Stock &amp; Promo</p>
+                    <p id="bento-cnt-ready" class="text-[11px] mt-0.5 text-[#0E9F6E] font-semibold truncate">7 Unit tersedia</p>
+                </div>
+            </button>
+        </section>
+
+        <!-- Quick Region Pill Rail -->
+        <section class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="font-display font-bold text-[15px]">Cari Cepat Wilayah</h2>
+                <button type="button" data-action="nav" data-view="regions" class="tactile text-xs font-semibold" style="color: var(--azure);">Semua Wilayah &rarr;</button>
+            </div>
+            <div id="home-region-rail" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </section>
+
+        <!-- Pilihan Unggulan Deck -->
+        <section class="space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+                <div>
+                    <h2 class="font-display font-bold text-lg leading-tight">Pilihan Unggulan</h2>
+                    <p class="text-[11px]" style="color: var(--slate);">Geser untuk melihat unit rekomendasi</p>
+                </div>
+                <button type="button" data-action="open-catalog" data-filter="all"
+                        class="tactile px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[rgba(20,86,240,0.14)]"
+                        style="color: var(--azure);">Lihat Semua</button>
+            </div>
+            <div id="home-featured-deck" class="snap-x-smooth no-scrollbar gap-3 pb-2"></div>
+        </section>
+
+        <!-- Custom Linktree Links -->
+        <section id="home-links-sec" class="space-y-2.5">
+            <h2 class="font-display font-bold text-[15px] px-1">Tautan &amp; Media Sosial</h2>
+            <div id="home-custom-links" class="space-y-2"></div>
+        </section>
+    </main>
+
+    <!-- ==================== VIEW 2: KATALOG PROPERTI ==================== -->
+    <main id="view-catalog" class="hidden app-shell px-4 pt-2 pb-6 space-y-4 view-enter">
+        <section class="bg-white rounded-[22px] p-4 border border-[rgba(20,86,240,0.10)] space-y-3" style="box-shadow: var(--shadow-soft);">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h1 id="cat-title" class="font-display font-bold text-xl leading-tight">Katalog Properti</h1>
+                    <p id="cat-sub" class="text-[11px] mt-0.5" style="color: var(--slate);">Pontianak, Kubu Raya &amp; Kalimantan Barat</p>
+                </div>
+                <span id="cat-badge-count" class="px-3 py-1 rounded-full text-xs font-bold bg-[#EAF2FF] shrink-0" style="color: var(--azure);">12 Unit</span>
+            </div>
+
+            <div class="relative">
+                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--slate);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="cat-search" placeholder="Cari nama perumahan, tipe, atau wilayah..." class="soft-input w-full pl-10 pr-9 py-2.5 text-xs">
+                <button type="button" id="cat-search-clear" data-action="clear-search" aria-label="Hapus pencarian"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#EAF2FF] text-xs font-bold flex items-center justify-center"
+                        style="color: var(--azure);">&times;</button>
+            </div>
+
+            <div id="cat-region-pill-wrap" class="hidden flex items-center justify-between px-3 py-2 rounded-xl bg-[#EAF2FF] text-xs font-semibold" style="color: var(--azure);">
+                <span id="cat-region-pill-text">Wilayah: Pontianak Kota</span>
+                <button type="button" data-action="clear-region" class="tactile px-2 py-0.5 rounded-full bg-white text-[11px] font-bold">Hapus &times;</button>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1 rounded-full bg-[#F0F6FF]">
+                <button type="button" data-action="set-cat-filter" data-filter="all" class="cat-seg tactile flex-1 min-w-[68px] py-2 px-3 rounded-full text-xs font-semibold text-center whitespace-nowrap">Semua</button>
+                <button type="button" data-action="set-cat-filter" data-filter="subsidi" class="cat-seg tactile flex-1 min-w-[92px] py-2 px-3 rounded-full text-xs font-semibold text-center whitespace-nowrap">KPR Subsidi</button>
+                <button type="button" data-action="set-cat-filter" data-filter="komersil" class="cat-seg tactile flex-1 min-w-[82px] py-2 px-3 rounded-full text-xs font-semibold text-center whitespace-nowrap">Komersil</button>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" data-action="toggle-qfilter" data-qfilter="under15"
+                        class="qfilter-pill tactile px-3 py-1.5 rounded-full text-[11px] font-semibold border border-[rgba(20,86,240,0.14)] bg-white whitespace-nowrap shrink-0"
+                        style="color: var(--slate);">Cicilan &lt; 1,5 Jt</button>
+                <button type="button" data-action="toggle-qfilter" data-qfilter="dpRingan"
+                        class="qfilter-pill tactile px-3 py-1.5 rounded-full text-[11px] font-semibold border border-[rgba(20,86,240,0.14)] bg-white whitespace-nowrap shrink-0"
+                        style="color: var(--slate);">DP Ringan / 0%</button>
+                <button type="button" data-action="toggle-qfilter" data-qfilter="ready"
+                        class="qfilter-pill tactile px-3 py-1.5 rounded-full text-[11px] font-semibold border border-[rgba(20,86,240,0.14)] bg-white whitespace-nowrap shrink-0"
+                        style="color: var(--slate);">Ready Stock</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-[rgba(20,86,240,0.08)]">
+                <span id="cat-live-count" class="text-[11px] font-semibold" style="color: var(--slate);">Menampilkan 12 dari 12 properti</span>
+                <select id="cat-sort" aria-label="Urutkan properti" class="soft-input px-2.5 py-1.5 text-[11px] font-semibold bg-[#F5F9FF]">
+                    <option value="newest">Urut: Terbaru</option>
+                    <option value="price-asc">Harga Terendah</option>
+                    <option value="price-desc">Harga Tertinggi</option>
+                    <option value="credit-asc">Cicilan Terendah</option>
+                </select>
+            </div>
+        </section>
+
+        <div id="cat-grid" class="space-y-4"></div>
+
+        <div id="cat-empty" class="hidden bg-white rounded-[22px] p-8 text-center border border-[rgba(20,86,240,0.10)] space-y-3" style="box-shadow: var(--shadow-soft);">
+            <h3 class="font-display font-bold text-base">Belum ada unit pada filter ini</h3>
+            <p class="text-xs leading-relaxed" style="color: var(--slate);">Ubah filter atau hubungi langsung via WhatsApp untuk menanyakan stok terbaru.</p>
+            <div class="flex items-center justify-center gap-2 pt-1">
+                <button type="button" data-action="reset-catalog" class="tactile px-4 py-2 rounded-full text-xs font-semibold bg-[#EAF2FF]" style="color: var(--azure);">Reset Filter</button>
+                <button type="button" data-action="nav" data-view="consult" class="tactile btn-wa px-4 py-2 rounded-full text-xs font-semibold">Tanya via WA</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== VIEW 3: 19 WILAYAH KALBAR ==================== -->
+    <main id="view-regions" class="hidden app-shell px-4 pt-2 pb-6 space-y-4 view-enter">
+        <section class="bg-white rounded-[22px] p-4 border border-[rgba(20,86,240,0.10)] space-y-3" style="box-shadow: var(--shadow-soft);">
+            <div>
+                <h1 class="font-display font-bold text-xl leading-tight">19 Wilayah Kalbar</h1>
+                <p class="text-[11px] mt-0.5" style="color: var(--slate);">Pilih kecamatan di Pontianak, Kubu Raya, atau kabupaten/kota Kalimantan Barat</p>
+            </div>
+            <div class="relative">
+                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--slate);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="region-search" placeholder="Cari wilayah (mis. Kubu Raya, Singkawang, Pontianak Barat)..." class="soft-input w-full pl-10 pr-3.5 py-2.5 text-xs">
+            </div>
+        </section>
+        <div id="regions-container" class="space-y-5"></div>
+    </main>
+
+    <!-- ==================== VIEW 4: KONSULTASI (WA HUB) ==================== -->
+    <main id="view-consult" class="hidden app-shell px-4 pt-2 pb-6 space-y-4 view-enter">
+        <section class="hero-mesh rounded-[22px] p-5 text-white">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold">WhatsApp Bisnis Langsung</span>
+            <h1 class="font-display font-bold text-2xl mt-2.5 leading-tight">Konsultasi &amp; Jadwal Survei</h1>
+            <p class="text-xs text-white/85 mt-1 leading-relaxed">Pilih topik di bawah atau tulis pesan khusus untuk langsung terhubung ke WhatsApp Bisnis agen.</p>
+        </section>
+
+        <div id="consult-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <form id="consult-form" class="bg-white rounded-[22px] p-4 border border-[rgba(20,86,240,0.10)] space-y-3" style="box-shadow: var(--shadow-soft);">
+            <h2 class="font-display font-bold text-base">Kirim Pesan Khusus</h2>
+            <input type="text" id="c-name" placeholder="Nama Anda (opsional)" class="soft-input w-full px-3.5 py-2.5 text-xs">
+            <textarea id="c-msg" rows="3" required placeholder="Tulis pertanyaan Anda (mis. Cari rumah KPR Subsidi di Pontianak Barat atau Kubu Raya...)" class="soft-input w-full px-3.5 py-2.5 text-xs"></textarea>
+            <button type="submit" class="tactile btn-wa w-full py-3 rounded-full text-xs font-bold inline-flex items-center justify-center gap-2">Kirim ke WhatsApp Bisnis</button>
+        </form>
+
+        <section id="consult-links-sec" class="space-y-2.5">
+            <h2 class="font-display font-bold text-[15px] px-1">Tautan Kustom Agen</h2>
+            <div id="consult-custom-links" class="space-y-2"></div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER (SECRET 5-TAP TRIGGER) ==================== -->
+    <footer class="app-shell px-4 pt-2 pb-6 text-center">
+        <button type="button" data-action="secret-tap" id="secret-footer"
+                class="inline-block text-[11px] font-medium select-none px-3 py-1.5 rounded-full bg-transparent border-0"
+                style="color: var(--slate); opacity: 0.78;">
+            KalbarHunian &copy; 2026 &bull; Pontianak, Kalbar
+        </button>
+    </footer>
+
+    <!-- ==================== FLOATING GLASS BOTTOM NAVIGATION ==================== -->
+    <nav id="bottom-nav" class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-24px)] max-w-[440px] glass-bottom-nav rounded-full p-1.5">
+        <div class="grid grid-cols-4 gap-1">
+            <button type="button" data-action="nav" data-view="home" data-bnav="home" class="bnav-item active py-2 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>Beranda</span>
+            </button>
+            <button type="button" data-action="nav" data-view="catalog" data-bnav="catalog" class="bnav-item py-2 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold" style="color: var(--slate);">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>Katalog</span>
+            </button>
+            <button type="button" data-action="nav" data-view="regions" data-bnav="regions" class="bnav-item py-2 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold" style="color: var(--slate);">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Wilayah</span>
+            </button>
+            <button type="button" data-action="nav" data-view="consult" data-bnav="consult" class="bnav-item py-2 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold" style="color: var(--slate);">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+                <span>Konsultasi</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== PROPERTY DETAIL SLIDE-UP SHEET ==================== -->
+    <div id="detail-sheet" data-action="close-overlay" data-target="detail-sheet"
+         class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-[#060E1F]/55 backdrop-blur-sm">
+        <div class="w-full max-w-[520px] h-[95vh] sm:h-[92vh] bg-white rounded-t-[26px] sm:rounded-[26px] flex flex-col overflow-hidden shadow-2xl sheet-enter">
+            <div class="px-4 py-3 flex items-center justify-between gap-2 border-b border-[rgba(20,86,240,0.10)] bg-white shrink-0">
+                <button type="button" data-action="close-detail" class="tactile px-3 py-1.5 rounded-full text-xs font-semibold bg-[#EAF2FF] inline-flex items-center gap-1.5" style="color: var(--azure);">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                    <span>Tutup</span>
+                </button>
+                <span id="det-code" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F5F9FF]" style="color: var(--slate);">KH-01</span>
+            </div>
+
+            <div id="det-scroll-body" class="flex-1 overflow-y-auto no-scrollbar">
+                <div class="relative bg-[#060E1F]">
+                    <div id="det-carousel" class="snap-x-smooth no-scrollbar aspect-[4/3] w-full"></div>
+                    <span id="det-counter" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold text-white pointer-events-none" style="background: rgba(6,14,31,0.72);">1 / 6</span>
+                    <span id="det-room-pill" class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold text-white pointer-events-none" style="background: rgba(6,14,31,0.72);">Fasad Depan</span>
+                    <button type="button" data-action="open-lightbox" class="tactile absolute bottom-3 right-3 px-3 py-1.5 rounded-full text-[11px] font-semibold text-white" style="background: rgba(20,86,240,0.88);">Perbesar</button>
+                    <button type="button" id="det-prev" data-action="det-step" data-dir="-1" aria-label="Foto sebelumnya" class="tactile absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 text-[#0B1B3A] flex items-center justify-center shadow">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <button type="button" id="det-next" data-action="det-step" data-dir="1" aria-label="Foto berikutnya" class="tactile absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 text-[#0B1B3A] flex items-center justify-center shadow">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+
+                <div class="px-4 py-2.5 bg-[#F5F9FF] border-b border-[rgba(20,86,240,0.08)]">
+                    <div id="det-thumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+                </div>
+
+                <div id="det-video-sec" class="hidden px-4 pt-4"></div>
+
+                <div class="p-4 sm:p-5 space-y-5">
+                    <div class="space-y-1.5">
+                        <div id="det-badges" class="flex flex-wrap items-center gap-1.5"></div>
+                        <h1 id="det-title" class="font-display font-bold text-2xl leading-tight"></h1>
+                        <p id="det-region" class="text-xs font-medium" style="color: var(--slate);"></p>
+                    </div>
+
+                    <section class="rounded-[18px] p-4 border border-[rgba(20,86,240,0.16)] space-y-3" style="background: linear-gradient(145deg, #F4F8FF 0%, #EAF2FF 100%);">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--azure);">Harga &amp; Info Kredit</span>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white" style="color: var(--slate);">Info Statis</span>
+                        </div>
+                        <div id="det-price-grid" class="grid grid-cols-2 gap-2.5"></div>
+                    </section>
+
+                    <section id="det-desc-sec" class="space-y-1">
+                        <h2 class="font-display font-bold text-sm">Tentang Perumahan</h2>
+                        <p id="det-desc" class="text-xs leading-relaxed" style="color: var(--slate);"></p>
+                    </section>
+
+                    <section class="space-y-2.5">
+                        <h2 class="font-display font-bold text-sm">Spesifikasi Lengkap</h2>
+                        <div id="det-specs-grid" class="grid grid-cols-2 gap-2"></div>
+                    </section>
+
+                    <section id="det-extra-sec" class="space-y-3 pt-2 border-t border-[rgba(20,86,240,0.08)]">
+                        <div id="det-mat-wrap" class="space-y-0.5"><h3 class="text-[11px] font-bold uppercase" style="color: var(--azure);">Spesifikasi Bangunan</h3><p id="det-mat" class="text-xs leading-relaxed" style="color: var(--slate);"></p></div>
+                        <div id="det-fac-wrap" class="space-y-0.5"><h3 class="text-[11px] font-bold uppercase" style="color: var(--azure);">Fasilitas Perumahan</h3><p id="det-fac" class="text-xs leading-relaxed" style="color: var(--slate);"></p></div>
+                        <div id="det-acc-wrap" class="space-y-0.5"><h3 class="text-[11px] font-bold uppercase" style="color: var(--azure);">Akses Terdekat</h3><p id="det-acc" class="text-xs leading-relaxed" style="color: var(--slate);"></p></div>
+                    </section>
+
+                    <!-- Anti-Bypass Privacy Card -->
+                    <section class="rounded-[18px] p-4 bg-[#EAF2FF] border border-[rgba(20,86,240,0.22)] space-y-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm" style="color: var(--azure);">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </span>
+                            <div class="space-y-1">
+                                <h3 class="font-display font-bold text-xs" style="color: var(--navy);">Lokasi Detail &amp; Shareloc Khusus Pendampingan Survei</h3>
+                                <p class="text-[11px] leading-relaxed" style="color: var(--slate);">Alamat lengkap &amp; titik Google Maps dikirim langsung oleh agen saat penjadwalan survei agar Anda mendapatkan pendampingan terbaik di lokasi.</p>
+                            </div>
+                        </div>
+                        <a id="det-shareloc-wa" href="#" target="_blank" rel="noopener noreferrer" class="tactile btn-azure w-full py-2.5 px-4 rounded-full text-xs font-bold inline-flex items-center justify-center">Minta Shareloc via WhatsApp</a>
+                    </section>
+                </div>
+            </div>
+
+            <div class="px-4 py-3 border-t border-[rgba(20,86,240,0.12)] bg-white flex items-center gap-2 shrink-0">
+                <button type="button" data-action="copy-unit-link" class="tactile px-4 py-2.5 rounded-full text-xs font-bold bg-[#EAF2FF] inline-flex items-center gap-1.5 shrink-0" style="color: var(--azure);">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span>Bagikan Link</span>
+                </button>
+                <a id="det-sticky-wa" href="#" target="_blank" rel="noopener noreferrer" class="tactile btn-wa flex-1 py-2.5 px-4 rounded-full text-xs font-bold text-center">Tanya Unit &amp; Survei (WA)</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FULLSCREEN DARKROOM LIGHTBOX ==================== -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden flex-col bg-[#060E1F] text-white">
+        <div class="px-4 py-3 flex items-center justify-between gap-2 border-b border-white/10 shrink-0">
+            <span id="lb-counter" class="text-xs font-bold text-white/80">1 / 6</span>
+            <div class="flex items-center gap-2">
+                <button type="button" id="lb-zoom-btn" data-action="lb-zoom" class="tactile px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25">Zoom 2x</button>
+                <button type="button" data-action="close-lightbox" class="tactile w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg leading-none">&times;</button>
+            </div>
+        </div>
+        <div id="lb-stage" class="flex-1 relative flex items-center justify-center overflow-hidden p-4">
+            <img id="lb-img" src="" alt="" class="max-w-full max-h-full object-contain transition-transform duration-300 cursor-zoom-in rounded-lg">
+            <button type="button" id="lb-prev" data-action="lb-step" data-dir="-1" aria-label="Sebelumnya" class="tactile absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" id="lb-next" data-action="lb-step" data-dir="1" aria-label="Berikutnya" class="tactile absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+        </div>
+        <div class="px-4 py-3 border-t border-white/10 space-y-2 shrink-0">
+            <p id="lb-caption" class="text-center text-xs font-semibold text-white/90">Fasad Depan</p>
+            <div id="lb-thumbs" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 6-DIGIT PIN LOCK MODAL ==================== -->
+    <div id="pin-modal" data-action="close-overlay" data-target="pin-modal"
+         class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#060E1F]/65 backdrop-blur-md p-4">
+        <div id="pin-card" class="w-full max-w-[330px] bg-white rounded-[26px] p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-2xl bg-[#EAF2FF] flex items-center justify-center" style="color: var(--azure);">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </span>
+                    <div>
+                        <h3 class="font-display font-bold text-base leading-tight">Akses Khusus Agen</h3>
+                        <p class="text-[11px]" style="color: var(--slate);">Masukkan 6 digit PIN</p>
+                    </div>
+                </div>
+                <button type="button" data-action="close-modal" data-target="pin-modal" class="tactile w-8 h-8 rounded-full bg-[#F0F6FF] flex items-center justify-center text-base font-bold" style="color: var(--slate);">&times;</button>
+            </div>
+            <div id="pin-dots" class="flex items-center justify-center gap-3 py-1.5">
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
+            </div>
+            <p id="pin-err" class="hidden text-center text-[11px] font-semibold text-red-600 -mt-1">PIN salah, coba lagi.</p>
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-action="pin-key" data-key="1" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">1</button>
+                <button type="button" data-action="pin-key" data-key="2" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">2</button>
+                <button type="button" data-action="pin-key" data-key="3" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">3</button>
+                <button type="button" data-action="pin-key" data-key="4" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">4</button>
+                <button type="button" data-action="pin-key" data-key="5" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">5</button>
+                <button type="button" data-action="pin-key" data-key="6" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">6</button>
+                <button type="button" data-action="pin-key" data-key="7" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">7</button>
+                <button type="button" data-action="pin-key" data-key="8" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">8</button>
+                <button type="button" data-action="pin-key" data-key="9" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">9</button>
+                <button type="button" data-action="close-modal" data-target="pin-modal" class="tactile h-12 rounded-2xl bg-[#F0F6FF] text-xs font-bold" style="color: var(--slate);">Batal</button>
+                <button type="button" data-action="pin-key" data-key="0" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">0</button>
+                <button type="button" data-action="pin-back" aria-label="Hapus digit" class="tactile h-12 rounded-2xl bg-[#F0F6FF] flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== AGENT STUDIO MODAL (4 TABS) ==================== -->
+    <div id="agent-modal" data-action="close-overlay" data-target="agent-modal"
+         class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-[#060E1F]/60 backdrop-blur-sm">
+        <div class="w-full max-w-[540px] h-[94vh] sm:h-[90vh] bg-white rounded-t-[26px] sm:rounded-[26px] flex flex-col overflow-hidden shadow-2xl sheet-enter">
+            <div class="px-4 py-3.5 border-b border-[rgba(20,86,240,0.10)] flex items-center justify-between gap-2 bg-[#F5F9FF] shrink-0">
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--azure);">Agent Studio</p>
+                    <h2 class="font-display font-bold text-lg leading-tight">Kelola Portfolio</h2>
+                </div>
+                <button type="button" data-action="lock-agent" class="tactile px-3.5 py-2 rounded-full bg-[#0B1B3A] text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Kunci &amp; Keluar</span>
+                </button>
+            </div>
+
+            <div class="px-3 py-2 bg-white border-b border-[rgba(20,86,240,0.08)] shrink-0">
+                <div class="grid grid-cols-4 gap-1 p-1 rounded-full bg-[#F0F6FF]">
+                    <button type="button" data-action="agent-tab" data-tab="list" class="atab tactile py-2 px-1 rounded-full text-[11px] font-semibold text-center">Listing</button>
+                    <button type="button" data-action="agent-tab" data-tab="form" class="atab tactile py-2 px-1 rounded-full text-[11px] font-semibold text-center">Tambah/Edit</button>
+                    <button type="button" data-action="agent-tab" data-tab="profile" class="atab tactile py-2 px-1 rounded-full text-[11px] font-semibold text-center">Profil &amp; WA</button>
+                    <button type="button" data-action="agent-tab" data-tab="backup" class="atab tactile py-2 px-1 rounded-full text-[11px] font-semibold text-center">Backup</button>
+                </div>
+            </div>
+
+            <div class="p-4 overflow-y-auto flex-1 space-y-5 no-scrollbar">
+                <!-- TAB 1: LISTING -->
+                <div id="agent-list-tab" class="space-y-3">
+                    <div id="agent-saved-banner" class="hidden rounded-2xl p-3 bg-[#ECFDF5] border border-[#10B981]/30 flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-[#0E9F6E]">Unit berhasil disimpan!</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" id="saved-caption-btn" data-action="open-caption" data-id="" class="tactile px-3 py-1.5 rounded-full bg-[#0E9F6E] text-white text-[11px] font-bold">Buat Caption</button>
+                            <button type="button" id="saved-link-btn" data-action="copy-manage-link" data-id="" class="tactile px-2.5 py-1.5 rounded-full bg-white text-[#0E9F6E] text-[11px] font-bold">Salin Link</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="manage-search" placeholder="Cari listing..." class="soft-input flex-1 px-3.5 py-2 text-xs">
+                        <button type="button" data-action="new-unit" class="tactile btn-azure px-3.5 py-2 rounded-full text-xs font-semibold shrink-0">+ Tambah</button>
+                    </div>
+                    <div id="manage-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- TAB 2: TAMBAH / EDIT -->
+                <form id="prop-form" class="hidden space-y-4">
+                    <input type="hidden" id="f-id">
+                    <div id="f-edit-bar" class="hidden px-3.5 py-2 rounded-xl bg-[#EAF2FF] flex items-center justify-between text-xs font-semibold">
+                        <span style="color: var(--azure);">Sedang mengedit unit</span>
+                        <button type="button" data-action="reset-form" class="underline">Batal Edit</button>
+                    </div>
+
+                    <div class="space-y-2.5 pb-4 border-b border-[rgba(20,86,240,0.10)]">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <p id="f-photo-count" class="text-xs font-bold">Foto Unit (0 / 15)</p>
+                                <p class="text-[11px]" style="color: var(--slate);">Upload dari galeri HP (kompresi otomatis)</p>
+                            </div>
+                            <label class="tactile btn-azure px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer shrink-0">
+                                + Upload Foto
+                                <input type="file" id="f-photo-file" accept="image/*" multiple class="hidden">
+                            </label>
+                        </div>
+                        <div id="f-photo-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <input type="text" id="f-name" required placeholder="Nama Perumahan *" class="soft-input w-full px-3.5 py-2.5 text-xs">
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="f-category" class="soft-input px-3 py-2.5 text-xs">
+                                <option value="KPR Subsidi">KPR Subsidi</option>
+                                <option value="Komersil">Komersil</option>
+                            </select>
+                            <select id="f-status" class="soft-input px-3 py-2.5 text-xs">
+                                <option value="Tersedia">Tersedia</option>
+                                <option value="Terjual">Terjual</option>
+                            </select>
+                        </div>
+                        <select id="f-region" class="soft-input w-full px-3 py-2.5 text-xs"></select>
+                        <div class="flex items-center gap-4 text-xs font-medium pt-0.5">
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="f-ready" class="accent-[#1456F0] w-4 h-4"><span>Ready Stock</span></label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="f-promo" class="accent-[#1456F0] w-4 h-4"><span>Promo</span></label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase" style="color: var(--azure);">Harga &amp; Kredit Statis</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="f-price" required placeholder="Harga Jual (Rp 182 Jt) *" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-credit" required placeholder="Info Cicilan (Rp 1,1 Jt/bln) *" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-dp" required placeholder="Info DP (DP 2 Jt All-in) *" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-banks" placeholder="Bank Rekanan (BTN, BRI, BSI)" class="soft-input px-3 py-2 text-xs">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase" style="color: var(--azure);">Spesifikasi</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="f-tipe" placeholder="Tipe (36/108)" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-lt" placeholder="Luas Tanah (108 m²)" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-lb" placeholder="Luas Bangunan (36 m²)" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-kt" placeholder="Kamar Tidur (2 KT)" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-km" placeholder="Kamar Mandi (1 KM)" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-listrik" placeholder="Listrik (1300 VA)" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-air" placeholder="Air (PDAM / Sumur)" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-legal" placeholder="Sertifikat (SHM + PBG)" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-carport" placeholder="Carport (1 Mobil)" class="soft-input px-3 py-2 text-xs">
+                            <input type="text" id="f-kondisi" placeholder="Kondisi (Baru / Siap Huni)" class="soft-input px-3 py-2 text-xs">
+                        </div>
+                        <input type="text" id="f-material" placeholder="Spesifikasi Bangunan" class="soft-input w-full px-3 py-2 text-xs">
+                        <input type="text" id="f-facilities" placeholder="Fasilitas Perumahan" class="soft-input w-full px-3 py-2 text-xs">
+                        <input type="text" id="f-access" placeholder="Akses Terdekat" class="soft-input w-full px-3 py-2 text-xs">
+                        <input type="url" id="f-video" placeholder="Link Video Tour (YouTube, Shorts, TikTok, atau IG Reels — Opsional)" class="soft-input w-full px-3 py-2 text-xs">
+                        <textarea id="f-desc" rows="2" placeholder="Deskripsi singkat..." class="soft-input w-full px-3 py-2 text-xs"></textarea>
+                    </div>
+
+                    <div class="rounded-2xl p-3.5 bg-[#EAF2FF] border border-[rgba(20,86,240,0.20)] space-y-2">
+                        <p class="text-[10px] font-bold uppercase" style="color: var(--azure);">Privat — Tidak Tampil di Pelanggan (Opsional)</p>
+                        <input type="text" id="f-priv-addr" placeholder="Alamat Detail Internal (Privat)" class="soft-input w-full px-3 py-2 text-xs bg-white">
+                        <input type="url" id="f-priv-maps" placeholder="Link Google Maps Internal (Privat)" class="soft-input w-full px-3 py-2 text-xs bg-white">
+                    </div>
+
+                    <button type="submit" id="f-submit-btn" class="tactile btn-azure w-full py-3 rounded-full text-xs font-bold">Simpan Listing</button>
+                </form>
+
+                <!-- TAB 3: PROFIL & WA -->
+                <div id="agent-profile-tab" class="hidden space-y-5">
+                    <form id="profile-form" class="space-y-2.5 pb-5 border-b border-[rgba(20,86,240,0.10)]">
+                        <p class="text-[11px] font-bold uppercase" style="color: var(--azure);">Profil &amp; WhatsApp Bisnis</p>
+                        <div class="flex items-center gap-3 pb-1">
+                            <div id="p-avatar-preview" class="w-12 h-12 rounded-2xl bg-[#EAF2FF] overflow-hidden flex items-center justify-center shrink-0 font-display font-bold text-sm" style="color: var(--azure);">RH</div>
+                            <label class="tactile px-3 py-1.5 rounded-full text-xs font-semibold bg-[#EAF2FF] cursor-pointer" style="color: var(--azure);">
+                                Upload Foto Profil
+                                <input type="file" id="p-avatar-file" accept="image/*" class="hidden">
+                            </label>
+                            <button type="button" data-action="clear-avatar" class="text-[11px] font-semibold text-red-600">Hapus</button>
+                        </div>
+                        <input type="text" id="p-brand" required placeholder="Nama Brand" class="soft-input w-full px-3.5 py-2 text-xs">
+                        <input type="text" id="p-name" required placeholder="Nama Agen" class="soft-input w-full px-3.5 py-2 text-xs">
+                        <input type="text" id="p-sub" required placeholder="Tagline" class="soft-input w-full px-3.5 py-2 text-xs">
+                        <textarea id="p-bio" rows="2" required placeholder="Bio singkat..." class="soft-input w-full px-3.5 py-2 text-xs"></textarea>
+                        <input type="tel" id="p-wa" required placeholder="Nomor WhatsApp (628... atau 08...)" class="soft-input w-full px-3.5 py-2 text-xs font-semibold">
+                        <p id="p-wa-preview" class="text-[11px] font-medium" style="color: var(--azure);"></p>
+                        <input type="text" id="p-greet" placeholder="Pesan sapaan otomatis WA" class="soft-input w-full px-3.5 py-2 text-xs">
+                        <button type="submit" class="tactile btn-azure w-full py-2.5 rounded-full text-xs font-bold">Simpan Profil</button>
+                    </form>
+
+                    <div class="space-y-2.5 pb-5 border-b border-[rgba(20,86,240,0.10)]">
+                        <p class="text-[11px] font-bold uppercase" style="color: var(--azure);">Tautan Linktree</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="l-title" placeholder="Label" class="soft-input w-1/3 px-3 py-2 text-xs">
+                            <input type="url" id="l-url" placeholder="https://..." class="soft-input flex-1 px-3 py-2 text-xs">
+                            <button type="button" data-action="add-link" class="tactile px-3 py-2 rounded-xl text-xs font-bold bg-[#EAF2FF]" style="color: var(--azure);">+</button>
+                        </div>
+                        <div id="manage-links" class="space-y-1.5"></div>
+                    </div>
+
+                    <form id="pin-change-form" class="space-y-2.5">
+                        <p class="text-[11px] font-bold uppercase" style="color: var(--azure);">Ubah PIN Keamanan (6 Digit)</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="password" id="pin-new" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="PIN Baru (6 angka)" class="soft-input px-3 py-2 text-xs">
+                            <input type="password" id="pin-confirm" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="Ulangi PIN" class="soft-input px-3 py-2 text-xs">
+                        </div>
+                        <button type="submit" class="tactile w-full py-2.5 rounded-full text-xs font-bold bg-[#EAF2FF]" style="color: var(--azure);">Simpan PIN Baru</button>
+                    </form>
+                </div>
+
+                <!-- TAB 4: BACKUP -->
+                <div id="agent-backup-tab" class="hidden space-y-4">
+                    <p class="text-xs leading-relaxed" style="color: var(--slate);">Export seluruh data listing, foto, profil, dan tautan ke file JSON atau Import kembali kapan saja.</p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" data-action="export-json" class="tactile py-3 rounded-full text-xs font-bold bg-[#EAF2FF]" style="color: var(--azure);">Export JSON</button>
+                        <label class="tactile py-3 rounded-full text-xs font-bold bg-[#EAF2FF] text-center cursor-pointer" style="color: var(--azure);">
+                            Import JSON
+                            <input type="file" id="import-json-file" accept=".json,application/json" class="hidden">
+                        </label>
+                    </div>
+                    <div id="reset-demo-box" class="pt-4 border-t border-[rgba(20,86,240,0.10)] flex items-center justify-between gap-2">
+                        <button type="button" data-action="ask-reset-demo" class="text-xs font-semibold text-red-600 underline">Reset Data Sampel</button>
+                        <button type="button" data-action="lock-agent" class="tactile px-4 py-2 rounded-full text-xs font-bold bg-[#0B1B3A] text-white">Kunci &amp; Keluar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CAPTION PROMOSI GENERATOR MODAL ==================== -->
+    <div id="caption-modal" data-action="close-overlay" data-target="caption-modal"
+         class="fixed inset-0 z-[70] hidden items-end sm:items-center justify-center bg-[#060E1F]/65 backdrop-blur-sm p-0 sm:p-4">
+        <div class="w-full max-w-[500px] bg-white rounded-t-[26px] sm:rounded-[26px] overflow-hidden shadow-2xl sheet-enter flex flex-col max-h-[90vh]">
+            <div class="px-4 py-3.5 border-b border-[rgba(20,86,240,0.10)] bg-[#F5F9FF] flex items-center justify-between gap-2 shrink-0">
+                <div class="min-w-0">
+                    <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--azure);">Generator Caption Promosi</p>
+                    <h3 id="cap-unit-title" class="font-display font-bold text-base truncate">Nama Perumahan</h3>
+                </div>
+                <button type="button" data-action="close-modal" data-target="caption-modal" class="tactile w-8 h-8 rounded-full bg-white border border-[rgba(20,86,240,0.12)] flex items-center justify-center text-base font-bold shrink-0" style="color: var(--slate);">&times;</button>
+            </div>
+            <div class="p-4 space-y-3 overflow-y-auto no-scrollbar">
+                <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-[#F0F6FF]">
+                    <button type="button" data-action="cap-tpl" data-tpl="wa" class="cap-tab tactile py-2 px-2 rounded-full text-[11px] font-semibold text-center">WA / Grup</button>
+                    <button type="button" data-action="cap-tpl" data-tpl="fb" class="cap-tab tactile py-2 px-2 rounded-full text-[11px] font-semibold text-center">FB Marketplace</button>
+                    <button type="button" data-action="cap-tpl" data-tpl="ig" class="cap-tab tactile py-2 px-2 rounded-full text-[11px] font-semibold text-center">IG / TikTok</button>
+                </div>
+                <p class="text-[11px]" style="color: var(--slate);">Caption otomatis menyertakan link khusus unit &amp; WA Bisnis Anda (alamat privat tidak pernah disertakan).</p>
+                <textarea id="cap-textarea" rows="11" class="soft-input w-full p-3.5 text-xs leading-relaxed font-medium"></textarea>
+                <button type="button" data-action="copy-caption" class="tactile btn-azure w-full py-3 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5">
+                    <span>Salin Caption Promosi</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING TOAST ==================== -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] hidden pointer-events-none">
+        <div class="px-4 py-2 rounded-full text-xs font-semibold text-white shadow-xl whitespace-nowrap" style="background: rgba(11, 27, 58, 0.94);">
+            <span id="toast-msg">Tersimpan</span>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION SCRIPT (100% COMPLETE) ==================== -->
+    <script>
+    (function () {
+        'use strict';
+
+        const $ = (id) => document.getElementById(id);
+
+        // =====================================================================
+        // 1. SANDBOX-SAFE STORAGE (INDEXEDDB + LOCALSTORAGE + MEMORY FALLBACK)
+        // =====================================================================
+        const DB_NAME = 'KalbarHunianDB_v2';
+        const STORE_NAME = 'portfolio';
+        const DATA_KEY = 'state_v2';
+        let memoryFallback = null;
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                try {
+                    if (!window.indexedDB) return reject(new Error('No IDB'));
+                    const req = window.indexedDB.open(DB_NAME, 1);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                } catch (err) { reject(err); }
+            });
+        }
+
+        async function loadState() {
+            try {
+                const db = await openDB();
+                const res = await new Promise((resolve) => {
+                    const tx = db.transaction(STORE_NAME, 'readonly');
+                    const r = tx.objectStore(STORE_NAME).get(DATA_KEY);
+                    r.onsuccess = () => resolve(r.result || null);
+                    r.onerror = () => resolve(null);
+                });
+                if (res) return res;
+            } catch (err) { /* fallback */ }
+            try {
+                const raw = window.localStorage.getItem(DATA_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (err) { /* fallback */ }
+            return memoryFallback;
+        }
+
+        async function saveState(data) {
+            memoryFallback = data;
+            try {
+                const db = await openDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).put(data, DATA_KEY);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => reject(tx.error);
+                });
+            } catch (err) {
+                try { window.localStorage.setItem(DATA_KEY, JSON.stringify(data)); } catch (e) { /* memory only */ }
+            }
+        }
+
+        async function clearState() {
+            memoryFallback = null;
+            try {
+                const db = await openDB();
+                await new Promise((resolve) => {
+                    const tx = db.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).delete(DATA_KEY);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                });
+            } catch (err) { /* ignore */ }
+            try { window.localStorage.removeItem(DATA_KEY); } catch (err) { /* ignore */ }
+        }
+
+        // =====================================================================
+        // 2. UTILITIES & OFFLINE-SAFE ARCHITECTURAL SVG GENERATOR
+        // =====================================================================
+        function esc(v) {
+            if (v === null || v === undefined) return '';
+            return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function normalizeWa(raw) {
+            let d = String(raw || '').replace(/[^0-9]/g, '');
+            if (!d) return '6281234567890';
+            if (d.startsWith('0')) d = '62' + d.slice(1);
+            else if (d.startsWith('8')) d = '62' + d;
+            return d;
+        }
+
+        function waUrl(msg) {
+            return 'https://wa.me/' + normalizeWa(state.profile.wa) + '?text=' + encodeURIComponent(msg || '');
+        }
+
+        function getUnitDeepLink(id) {
+            try {
+                const base = window.location.href.split('#')[0].split('?')[0];
+                return base + '#unit=' + encodeURIComponent(id);
+            } catch (e) {
+                return '#unit=' + encodeURIComponent(id);
+            }
+        }
+
+        function parseRupiahNum(str) {
+            if (!str) return 0;
+            const m = String(str).toLowerCase().match(/(\d+(?:[.,]\d+)?)\s*(miliar|milyar|m\b|juta|jt\b|ribu|rb\b)?/i);
+            if (!m) return 0;
+            let numStr = m[1];
+            const unit = (m[2] || '').toLowerCase();
+            if (unit) {
+                const val = parseFloat(numStr.replace(',', '.')) || 0;
+                if (unit.startsWith('m')) return Math.round(val * 1000000000);
+                if (unit.startsWith('j')) return Math.round(val * 1000000);
+                if (unit.startsWith('r')) return Math.round(val * 1000);
+                return Math.round(val);
+            }
+            const clean = parseInt(numStr.replace(/[.,]/g, ''), 10);
+            return isNaN(clean) ? 0 : clean;
+        }
+
+        function parseVideoInfo(url) {
+            if (!url || typeof url !== 'string') return null;
+            const clean = url.trim();
+            if (!clean) return null;
+            const ytMatch = clean.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (ytMatch) return { type: 'youtube', id: ytMatch[1], url: clean, label: clean.includes('shorts') ? 'YouTube Shorts' : 'YouTube Tour' };
+            if (/tiktok\.com/i.test(clean)) return { type: 'tiktok', url: clean, label: 'TikTok Tour' };
+            if (/instagram\.com/i.test(clean)) return { type: 'instagram', url: clean, label: 'Instagram Reels' };
+            return { type: 'external', url: clean, label: 'Video Tour' };
+        }
+
+        function makeArchSvg(room, title, c1, c2, ac) {
+            const safeRoom = esc(room);
+            const safeTitle = esc(String(title || 'Hunian').slice(0, 28));
+            const svg =
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
+                '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="' + c1 + '"/><stop offset="100%" stop-color="' + c2 + '"/></linearGradient></defs>' +
+                '<rect width="800" height="500" fill="url(#g)"/>' +
+                '<circle cx="660" cy="110" r="85" fill="#ffffff" fill-opacity="0.35"/>' +
+                '<path d="M160 360 L160 225 L400 115 L640 225 L640 360 Z" fill="#ffffff" fill-opacity="0.90" stroke="' + ac + '" stroke-width="4"/>' +
+                '<path d="M135 235 L400 105 L665 235" fill="none" stroke="' + ac + '" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<rect x="235" y="250" width="95" height="65" rx="8" fill="' + c1 + '" stroke="' + ac + '" stroke-width="3"/>' +
+                '<rect x="470" y="250" width="95" height="65" rx="8" fill="' + c1 + '" stroke="' + ac + '" stroke-width="3"/>' +
+                '<rect x="360" y="255" width="80" height="105" rx="6" fill="' + ac + '" fill-opacity="0.88"/>' +
+                '<rect x="110" y="360" width="580" height="10" rx="5" fill="' + ac + '" fill-opacity="0.28"/>' +
+                '<text x="400" y="420" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="22" fill="#0B1B3A">' + safeTitle + '</text>' +
+                '<text x="400" y="452" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="16" fill="' + ac + '">' + safeRoom + '</text>' +
+                '</svg>';
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function createPhotoSet(name, themeIdx) {
+            const palettes = [
+                ['#DBEAFE', '#BFDBFE', '#1456F0'],
+                ['#E0F2FE', '#BAE6FD', '#0284C7'],
+                ['#EFF6FF', '#C7D2FE', '#1D4ED8'],
+                ['#ECFEFF', '#CFFAFE', '#0891B2']
+            ];
+            const [c1, c2, ac] = palettes[themeIdx % palettes.length];
+            return [
+                { src: makeArchSvg('Fasad Depan', name, c1, c2, ac), label: 'Fasad Depan' },
+                { src: makeArchSvg('Ruang Keluarga', name, '#F0F9FF', '#E0F2FE', ac), label: 'Ruang Keluarga' },
+                { src: makeArchSvg('Kamar Tidur Utama', name, '#EFF6FF', '#DBEAFE', ac), label: 'Kamar Tidur Utama' },
+                { src: makeArchSvg('Dapur & Ruang Makan', name, '#F0FDFA', '#CCFBF1', '#0D9488'), label: 'Dapur & Ruang Makan' },
+                { src: makeArchSvg('Kamar Mandi', name, '#F8FAFC', '#E2E8F0', '#334155'), label: 'Kamar Mandi' },
+                { src: makeArchSvg('Teras & Halaman', name, '#ECFDF5', '#D1FAE5', '#0E9F6E'), label: 'Teras & Halaman' }
+            ];
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = $('toast');
+            const m = $('toast-msg');
+            if (!t || !m) return;
+            m.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+        }
+
+        function copyText(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;opacity:0;left:-9999px;';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || 'Berhasil disalin');
+            } catch (e) {
+                showToast('Gagal menyalin');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function compressImage(file, maxSide, quality) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width, h = img.height;
+                        if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
+                        else if (h >= w && h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // =====================================================================
+        // 3. 19 WILAYAH ADMINISTRATIF PONTIANAK & KALIMANTAN BARAT
+        // =====================================================================
+        const REGION_GROUPS = [
+            {
+                group: 'Kota Pontianak',
+                items: [
+                    { id: 'ptk-barat', name: 'Pontianak Barat' },
+                    { id: 'ptk-kota', name: 'Pontianak Kota' },
+                    { id: 'ptk-selatan', name: 'Pontianak Selatan' },
+                    { id: 'ptk-tenggara', name: 'Pontianak Tenggara' },
+                    { id: 'ptk-timur', name: 'Pontianak Timur' },
+                    { id: 'ptk-utara', name: 'Pontianak Utara' }
+                ]
+            },
+            {
+                group: 'Kabupaten Kubu Raya',
+                items: [{ id: 'kubu-raya', name: 'Kubu Raya' }]
+            },
+            {
+                group: '12 Wilayah Kalbar Lainnya',
+                items: [
+                    { id: 'mempawah', name: 'Mempawah' },
+                    { id: 'singkawang', name: 'Singkawang' },
+                    { id: 'sambas', name: 'Sambas' },
+                    { id: 'bengkayang', name: 'Bengkayang' },
+                    { id: 'landak', name: 'Landak' },
+                    { id: 'sanggau', name: 'Sanggau' },
+                    { id: 'sekadau', name: 'Sekadau' },
+                    { id: 'sintang', name: 'Sintang' },
+                    { id: 'melawi', name: 'Melawi' },
+                    { id: 'kapuas-hulu', name: 'Kapuas Hulu' },
+                    { id: 'ketapang', name: 'Ketapang' },
+                    { id: 'kayong-utara', name: 'Kayong Utara' }
+                ]
+            }
+        ];
+
+        const ALL_REGIONS = REGION_GROUPS.flatMap(g => g.items.map(i => ({ ...i, group: g.group })));
+        const getRegion = (id) => ALL_REGIONS.find(r => r.id === id) || { name: 'Pontianak & Kalbar', group: 'Kalimantan Barat' };
+
+        // =====================================================================
+        // 4. 12 REALISTIC SAMPLE PROPERTIES (KH-01 TO KH-12)
+        // =====================================================================
+        function createDefaultState() {
+            const rawProps = [
+                {
+                    id: 'KH-01', name: 'Paris 2 Courtyard Residence', category: 'Komersil', status: 'Tersedia', ready: true, promo: true, regionId: 'ptk-tenggara',
+                    price: 'Rp 1,45 M', credit: 'Mulai Rp 9,8 Jt / bln', dp: 'DP 10% · Free Biaya Akad', banks: 'BCA, Mandiri, BRI, BNI, BSI',
+                    specs: { tipe: '110/180', lt: '180 m²', lb: '110 m²', kt: '3 KT', km: '3 KM', listrik: '3500 VA', air: 'PDAM', legal: 'SHM + PBG', carport: '2 Mobil', kondisi: 'Siap Huni' },
+                    material: 'Pondasi cerucuk & tapak beton, bata merah, granit 80x80, baja ringan, plafon gypsum.',
+                    facilities: 'One Gate System, Security 24 Jam, Jalan Cor 7m, Taman Lingkungan.',
+                    access: '5 menit ke Untan, 8 menit ke Ayani Mega Mall, dekat RS & sekolah.',
+                    desc: 'Hunian dua lantai berarsitektur modern di kawasan Pontianak Tenggara dengan tata ruang lega.',
+                    videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                    privAddr: 'Jl. Parit H. Husin 2 Gang Mandiri (Catatan Internal)', privMaps: ''
+                },
+                {
+                    id: 'KH-02', name: 'Griya Khatulistiwa Siantan', category: 'KPR Subsidi', status: 'Tersedia', ready: true, promo: false, regionId: 'ptk-utara',
+                    price: 'Rp 182 Jt', credit: 'Mulai Rp 1,1 Jt / bln (Flat)', dp: 'DP Rp 2 Jt All-in', banks: 'BTN, BRI, Bank Kalbar, BSI',
+                    specs: { tipe: '36/108', lt: '108 m²', lb: '36 m²', kt: '2 KT', km: '1 KM', listrik: '1300 VA', air: 'PDAM / Bak Air', legal: 'SHM + PBG', carport: '1 Mobil', kondisi: 'Siap Huni' },
+                    material: 'Cerucuk & sloof beton, batako press plester aci, keramik 40x40, atap metal.',
+                    facilities: 'Jalan Cor 6m, Mushola Komplek, Drainase Tertata.',
+                    access: '7 menit ke RSUD Pontianak Utara, 10 menit ke Pasar Siantan.',
+                    desc: 'Rumah subsidi pemerintah dengan cicilan tetap sampai lunas di Pontianak Utara.',
+                    videoUrl: 'https://www.tiktok.com/@kalbarhunian/video/7320000000000000001',
+                    privAddr: '', privMaps: ''
+                },
+                {
+                    id: 'KH-03', name: 'Serdam Pavilion Cluster', category: 'Komersil', status: 'Tersedia', ready: true, promo: true, regionId: 'kubu-raya',
+                    price: 'Rp 685 Jt', credit: 'Mulai Rp 4,7 Jt / bln', dp: 'DP 5% · Free Balik Nama', banks: 'Mandiri, BTN, BRI, BSI, Bank Kalbar',
+                    specs: { tipe: '65/150', lt: '150 m²', lb: '65 m²', kt: '3 KT', km: '2 KM', listrik: '2200 VA', air: 'PDAM & Sumur Bor', legal: 'SHM + PBG', carport: '2 Mobil', kondisi: 'Siap Huni' },
+                    material: 'Tapak beton bertulang, bata merah, granit 60x60, baja ringan, kusen aluminium.',
+                    facilities: 'One Gate System, CCTV Kawasan, Jalan Cor 6,5m.',
+                    access: '10 menit ke Gaia Bumi Raya City, 15 menit ke Bandara Supadio.',
+                    desc: 'Cluster privat di koridor Sungai Raya Dalam, Kubu Raya dengan akses cepat ke kota dan bandara.',
+                    videoUrl: 'https://www.instagram.com/reel/C0000000001/',
+                    privAddr: '', privMaps: ''
+                },
+                {
+                    id: 'KH-04', name: 'Townhouse Harmoni Kota', category: 'Komersil', status: 'Tersedia', ready: true, promo: false, regionId: 'ptk-kota',
+                    price: 'Rp 890 Jt', credit: 'Mulai Rp 6,1 Jt / bln', dp: 'DP 5% · Bonus Kanopi', banks: 'BCA, Mandiri, BRI, BNI',
+                    specs: { tipe: '78/140', lt: '140 m²', lb: '78 m²', kt: '3 KT', km: '2 KM', listrik: '2200 VA', air: 'PDAM', legal: 'SHM Pecah', carport: '2 Mobil', kondisi: 'Siap Huni' },
+                    material: 'Cerucuk & cakar ayam, bata merah, granit 60x60, rangka baja ringan.',
+                    facilities: 'Lingkungan Tertutup, Jalan Paving Lebar, Bebas Banjir.',
+                    access: '5 menit ke Pusat Perkantoran, 6 menit ke RS Antonius.',
+                    desc: 'Hunian eksklusif di jantung Pontianak Kota dengan jumlah unit terbatas.',
+                    videoUrl: '', privAddr: '', privMaps: ''
+                },
+                {
+                    id: 'KH-05', name: 'Selatan Garden House', category: 'Komersil', status: 'Tersedia', ready: false, promo: true, regionId: 'ptk-selatan',
+                    price: 'Rp 1,15 M', credit: 'Mulai Rp 7,8 Jt / bln', dp: 'DP 10% · Free Notaris', banks: 'BCA, Mandiri, BRI, BSI',
+                    specs: { tipe: '95/165', lt: '165 m²', lb: '95 m²', kt: '3 KT', km: '2 KM', listrik: '2200 VA', air: 'PDAM', legal: 'SHM + PBG', carport: '2 Mobil', kondisi: 'Indent / Progress' },
+                    material: 'Beton bertulang, bata merah, granit matte, kusen aluminium, plafon gypsum.',
+                    facilities: 'One Gate System, CCTV 24 Jam, Taman Bermain.',
+                    access: '5 menit ke Jalan Ahmad Yani, dekat pusat kuliner dan sekolah.',
+                    desc: 'Rumah dua lantai bernuansa tenang di Pontianak Selatan dengan halaman depan asri.',
+                    videoUrl: '', privAddr: '', privMaps: ''
+                },
+                {
+                    id: 'KH-06', name: 'Griya Sejahtera Barat', category: 'KPR Subsidi', status: 'Tersedia', ready: false, promo: false, regionId: 'ptk-barat',
+                    price: 'Rp 182 Jt', credit: 'Mulai Rp 1,1 Jt / bln (Flat)', dp: 'DP Rp 2 Jt All-in', banks: 'BTN, BRI, Bank Kalbar',
+                    specs: { tipe: '36/112', lt: '112 m²', lb: '36 m²', kt: '2 KT', km: '1 KM', listrik: '1300 VA', air: 'PDAM / Bak Air', legal: 'SHM + PBG', carport: '1 Mobil', kondisi: 'Siap Bangun' },
+                    material: 'Cerucuk & beton bertulang, batako press, keramik 40x40, rangka baja ringan.',
+                    facilities: 'Jalan Cor 6m, Mushola, Area Terbuka Hijau.',
+                    access: '5 menit ke Pasar Tradisional, dekat SD & SMP Negeri.',
+                    desc: 'Hunian KPR Subsidi di kawasan Pontianak Barat yang sudah ramai dan hidup.',
+                    videoUrl: '', privAddr: '', privMaps: ''
+                },
+                {
+                    id: 'KH-07', name: 'Pesona Kapuas Timur', category: 'KPR Subsidi', status: 'Tersedia', ready: true, promo: true, regionId: 'ptk-timur',
+                    price: 'Rp 182 Jt', credit: 'Mulai Rp 1,1 Jt / bln (Flat)', dp: 'Booking Rp 1 Jt Terima Kunci', banks: 'BTN, Bank Kalbar, BRI',
+                    specs: { tipe: '36/115', lt: '115 m²', lb: '36 m²', kt: '2 KT', km: '1 KM', listrik: '1300 VA', air: 'PDAM', legal: 'SHM + PBG', carport: '1 Mobil', kondisi: 'Siap Huni' },
+                    material: 'Cerucuk & sloof beton, batako press plester aci, keramik 40x40, atap metal.',
+                    facilities: 'Jalan Cor Beton, Drainase Baik, Lingkungan Ramai.',
+                    access: 'Dekat Jembatan Kapuas, akses mudah ke pasar & sekolah.',
+                    desc: 'Unit subsidi siap huni di Pontianak Timur dengan akses jalan cor beton.',
+                    videoUrl: '', privAddr: '', privMaps: ''
+                },
+                {
+                    id: 'KH-08', name: 'Singkawang Ridge Residence', category: 'Komersil', status: 'Tersedia', ready: true, promo: false, regionId: 'singkawang',
+                    price: 'Rp 525 Jt', credit: 'Mulai Rp 3,6 Jt / bln', dp: 'DP 5% · Free Tandon Air', banks: 'BRI, Mandiri, BTN, Bank Kalbar',
+                    specs: { tipe: '54/150', lt: '150 m²', lb: '54 m²', kt: '2 KT', km: '1 KM', listrik: '1300 VA', air: 'PDAM', legal: 'SHM Pecah', carport: '2 Mobil', kondisi: 'Siap Huni' },
+                    material: 'Pondasi batu gunung & beton, bata merah, granit 60x60, rangka baja ringan.',
+                    facilities: 'One Gate System, Suasana Sejuk, Jalan Lebar.',
+                    access: '8 menit ke Pusat Kota Singkawang, dekat fasilitas umum.',
+                    desc: 'Cluster komersil berhawa sejuk di Kota Singkawang dengan tanah keras bebas banjir.',
+                    videoUrl: 'https://www.youtube.com/shorts/aqz-KE-bpKQ',
+                    privAddr: '', privMaps: ''
+                },
+                {
+                    id: 'KH-09', name: 'Permata Asri Mempawah', category: 'KPR Subsidi', status: 'Tersedia', ready: false, promo: false, regionId: 'mempawah',
+                    price: 'Rp 182 Jt', credit: 'Mulai Rp 1,1 Jt / bln (Flat)', dp: 'DP Rp 2 Jt All-in', banks: 'BTN, BRI, Bank Kalbar',
+                    specs: { tipe: '36/120', lt: '120 m²', lb: '36 m²', kt: '2 KT', km: '1 KM', listrik: '1300 VA', air: 'PDAM / Bak Air', legal: 'SHM + PBG', carport: '1 Mobil', kondisi: 'On Progress' },
+                    material: 'Cerucuk & beton, batako press, keramik 40x40, atap metal.',
+                    facilities: 'Mushola, Jalan Cor 6m.',
+                    access: 'Dekat Jalur Utama Pontianak–Singkawang dan fasilitas pendidikan.',
+                    desc: 'Perumahan subsidi dengan ukuran tanah 120 m² di Mempawah.',
+                    videoUrl: '', privAddr: '', privMaps: ''
+                },
+                {
+                    id: 'KH-10', name: 'Sintang Minimalist Cluster', category: 'Komersil', status: 'Tersedia', ready: false, promo: true, regionId: 'sintang',
+                    price: 'Rp 450 Jt', credit: 'Mulai Rp 3,1 Jt / bln', dp: 'DP 5% · Free Biaya PBG', banks: 'BRI, Mandiri, Bank Kalbar',
+                    specs: { tipe: '48/150', lt: '150 m²', lb: '48 m²', kt: '2 KT', km: '1 KM', listrik: '1300 VA', air: 'PDAM', legal: 'SHM Pecah', carport: '2 Mobil', kondisi: 'Siap Bangun' },
+                    material: 'Tapak beton bertulang, bata merah, granit 60x60, kusen aluminium.',
+                    facilities: 'Jalan Cor 6m, Bebas Banjir.',
+                    access: 'Dekat Kawasan Perkantoran Sintang dan pusat belanja.',
+                    desc: 'Hunian komersil satu lantai di Kabupaten Sintang dengan proporsi ruang lega.',
+                    videoUrl: '', privAddr: '', privMaps: ''
+                },
+                {
+                    id: 'KH-11', name: 'Ketapang Harmoni Subsidi', category: 'KPR Subsidi', status: 'Tersedia', ready: true, promo: false, regionId: 'ketapang',
+                    price: 'Rp 182 Jt', credit: 'Mulai Rp 1,1 Jt / bln (Flat)', dp: 'DP Rp 2 Jt All-in', banks: 'BTN, BRI, Bank Kalbar',
+                    specs: { tipe: '36/126', lt: '126 m²', lb: '36 m²', kt: '2 KT', km: '1 KM', listrik: '1300 VA', air: 'PDAM / Sumur', legal: 'SHM + PBG', carport: '1 Mobil', kondisi: 'Siap Huni' },
+                    material: 'Beton bertulang, batako press plester, keramik 40x40, atap metal.',
+                    facilities: 'Jalan Cor 6m, Lingkungan Aman.',
+                    access: 'Dekat Sekolah & Pasar Ketapang.',
+                    desc: 'Rumah subsidi siap huni di Ketapang dengan halaman luas dan sertifikat SHM.',
+                    videoUrl: '', privAddr: '', privMaps: ''
+                },
+                {
+                    id: 'KH-12', name: 'Sambas Teduh Residence', category: 'KPR Subsidi', status: 'Tersedia', ready: false, promo: false, regionId: 'sambas',
+                    price: 'Rp 182 Jt', credit: 'Mulai Rp 1,1 Jt / bln (Flat)', dp: 'DP Rp 2 Jt Terima Kunci', banks: 'BTN, BRI, Bank Kalbar',
+                    specs: { tipe: '36/120', lt: '120 m²', lb: '36 m²', kt: '2 KT', km: '1 KM', listrik: '1300 VA', air: 'PDAM / Sumur', legal: 'SHM + PBG', carport: '1 Mobil', kondisi: 'On Progress' },
+                    material: 'Beton bertulang, batako press, keramik 40x40, baja ringan.',
+                    facilities: 'Jalan Cor Beton, Mushola.',
+                    access: 'Dekat Pusat Pemerintahan Sambas.',
+                    desc: 'Hunian subsidi nyaman dan tenang di Kabupaten Sambas.',
+                    videoUrl: '', privAddr: '', privMaps: ''
+                }
+            ];
+
+            return {
+                pin: '123456',
+                profile: {
+                    brand: 'KalbarHunian',
+                    name: 'Rizky Hidayat',
+                    sub: 'Agen Freelancer Perumahan · Pontianak & Kalbar',
+                    bio: 'Membantu Anda menemukan perumahan KPR Subsidi maupun Komersil terbaik di Pontianak, Kubu Raya, hingga seluruh Kalimantan Barat dengan pendampingan langsung sampai akad.',
+                    wa: '6281234567890',
+                    greet: 'Halo, saya melihat portfolio KalbarHunian. Boleh tanya info perumahan yang tersedia?',
+                    avatar: ''
+                },
+                customLinks: [
+                    { id: 'lk-1', title: 'Instagram @kalbarhunian', url: 'https://instagram.com' },
+                    { id: 'lk-2', title: 'TikTok Review Rumah Pontianak', url: 'https://tiktok.com' },
+                    { id: 'lk-3', title: 'Info Syarat KPR via WhatsApp', url: 'https://wa.me/6281234567890' }
+                ],
+                properties: rawProps.map((p, idx) => ({ ...p, photos: createPhotoSet(p.name, idx) }))
+            };
+        }
+
+        // =====================================================================
+        // 5. RUNTIME STATE
+        // =====================================================================
+        let state = createDefaultState();
+        let activeView = 'home';
+        let catFilter = 'all';
+        let catRegion = 'all';
+        let catQuick = { under15: false, dpRingan: false, ready: false };
+        let catSort = 'newest';
+
+        let currentDetailId = null;
+        let detPhotos = [];
+        let detIdx = 0;
+        let lbIdx = 0;
+        let lbZoomed = false;
+        let lbTouchX = 0;
+
+        const MAX_PHOTOS = 15;
+        let formPhotos = [];
+        let pendingDelId = null;
+        let captionUnitId = null;
+        let captionTpl = 'wa';
+        let pinBuffer = '';
+        let secretTapCount = 0;
+        let secretTapTimer = null;
+
+        function normPhotos(arr, fallbackName) {
+            if (!Array.isArray(arr) || !arr.length) return createPhotoSet(fallbackName || 'Hunian', 0);
+            return arr.map((x, i) => typeof x === 'string'
+                ? { src: x, label: i === 0 ? 'Fasad Depan' : 'Foto ' + (i + 1) }
+                : { src: x.src || makeArchSvg('Foto ' + (i + 1), fallbackName || 'Hunian', '#DBEAFE', '#BFDBFE', '#1456F0'), label: x.label || ('Foto ' + (i + 1)) }
+            );
+        }
+
+        // =====================================================================
+        // 6. VIEW RENDERERS
+        // =====================================================================
+        function switchView(view) {
+            activeView = view;
+            ['home', 'catalog', 'regions', 'consult'].forEach(v => {
+                const el = $('view-' + v);
+                if (el) el.classList.toggle('hidden', v !== view);
+            });
+            document.querySelectorAll('.bnav-item').forEach(btn => {
+                const isAct = btn.getAttribute('data-bnav') === view;
+                btn.classList.toggle('active', isAct);
+                btn.style.color = isAct ? 'var(--azure)' : 'var(--slate)';
+            });
+            if (view === 'home') renderHome();
+            if (view === 'catalog') renderCatalog();
+            if (view === 'regions') renderRegions();
+            if (view === 'consult') renderConsult();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCustomLinksInto(secId, wrapId) {
+            const sec = $(secId);
+            const wrap = $(wrapId);
+            if (!sec || !wrap) return;
+            if (state.customLinks.length) {
+                sec.classList.remove('hidden');
+                wrap.innerHTML = state.customLinks.map(l => `
+                    <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"
+                       class="tactile bg-white border border-[rgba(20,86,240,0.12)] px-4 py-3 rounded-2xl text-xs font-semibold flex items-center justify-between gap-2"
+                       style="box-shadow: var(--shadow-soft); color: var(--navy);">
+                        <span class="truncate">${esc(l.title)}</span>
+                        <svg class="w-4 h-4 shrink-0" style="color: var(--azure);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                    </a>
+                `).join('');
+            } else {
+                sec.classList.add('hidden');
+            }
+        }
+
+        function renderHome() {
+            const p = state.profile;
+            const greetUrl = waUrl(p.greet || ('Halo ' + p.name + ', saya melihat portfolio ' + p.brand + '.'));
+            if ($('hdr-brand')) $('hdr-brand').textContent = p.brand;
+            if ($('hdr-wa-btn')) $('hdr-wa-btn').href = greetUrl;
+            if ($('home-name')) $('home-name').textContent = p.name;
+            if ($('home-sub')) $('home-sub').textContent = p.sub;
+            if ($('home-bio')) $('home-bio').textContent = p.bio;
+            if ($('home-wa-btn')) $('home-wa-btn').href = greetUrl;
+
+            const av = $('home-avatar');
+            if (av) {
+                if (p.avatar) {
+                    av.innerHTML = `<img src="${esc(p.avatar)}" alt="${esc(p.name)}" class="w-full h-full object-cover">`;
+                } else {
+                    const ini = (p.name || 'KH').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+                    av.innerHTML = `<span class="font-display font-bold text-2xl text-white">${esc(ini)}</span>`;
+                }
+            }
+
+            const active = state.properties.filter(x => x.status !== 'Terjual');
+            const subCnt = active.filter(x => x.category === 'KPR Subsidi').length;
+            const komCnt = active.filter(x => x.category === 'Komersil').length;
+            const rdyCnt = active.filter(x => x.ready || x.promo).length;
+
+            if ($('stat-total')) $('stat-total').textContent = active.length;
+            if ($('stat-subsidi')) $('stat-subsidi').textContent = subCnt;
+            if ($('stat-komersil')) $('stat-komersil').textContent = komCnt;
+            if ($('bento-cnt-sub')) $('bento-cnt-sub').textContent = subCnt + ' Unit';
+            if ($('bento-cnt-kom')) $('bento-cnt-kom').textContent = komCnt + ' Unit';
+            if ($('bento-cnt-ready')) $('bento-cnt-ready').textContent = rdyCnt + ' Unit tersedia';
+
+            const rail = $('home-region-rail');
+            if (rail) {
+                const popularIds = ['ptk-kota', 'ptk-barat', 'ptk-selatan', 'ptk-tenggara', 'ptk-timur', 'ptk-utara', 'kubu-raya', 'singkawang', 'mempawah'];
+                rail.innerHTML = popularIds.map(id => {
+                    const r = getRegion(id);
+                    return `<button type="button" data-action="pick-region" data-id="${esc(id)}"
+                            class="tactile px-3.5 py-2 rounded-full bg-white border border-[rgba(20,86,240,0.12)] text-xs font-semibold shrink-0 hover:border-[#1456F0] hover:text-[#1456F0]"
+                            style="box-shadow: var(--shadow-soft);">${esc(r.name)}</button>`;
+                }).join('');
+            }
+
+            const deck = $('home-featured-deck');
+            if (deck) {
+                deck.innerHTML = active.slice(0, 6).map(item => {
+                    const ph = normPhotos(item.photos, item.name);
+                    const isSub = item.category === 'KPR Subsidi';
+                    return `
+                    <article data-action="open-detail" data-id="${esc(item.id)}"
+                             class="prop-card snap-card w-[265px] shrink-0 overflow-hidden cursor-pointer tactile">
+                        <div class="relative aspect-[16/10] bg-[#E6F0FF] overflow-hidden">
+                            <img src="${esc(ph[0].src)}" alt="${esc(item.name)}" class="w-full h-full object-cover">
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white" style="background: ${isSub ? '#0EA5E9' : '#1456F0'};">${esc(item.category)}</span>
+                            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background: rgba(6,14,31,0.70);">${ph.length} Foto</span>
+                        </div>
+                        <div class="p-3.5 space-y-1.5">
+                            <p class="text-[11px] font-semibold truncate" style="color: var(--azure);">${esc(getRegion(item.regionId).name)}</p>
+                            <h3 class="font-display font-bold text-sm leading-snug truncate">${esc(item.name)}</h3>
+                            <div class="pt-1.5 border-t border-[rgba(20,86,240,0.08)] flex items-end justify-between gap-2">
+                                <div class="min-w-0">
+                                    <p class="font-display font-bold text-base">${esc(item.price)}</p>
+                                    <p class="text-[11px] truncate" style="color: var(--slate);">${esc(item.credit)}</p>
+                                </div>
+                                <span class="w-7 h-7 rounded-full bg-[#EAF2FF] flex items-center justify-center shrink-0" style="color: var(--azure);">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </article>`;
+                }).join('');
+            }
+
+            renderCustomLinksInto('home-links-sec', 'home-custom-links');
+        }
+
+        function populateRegionSelect() {
+            const fSel = $('f-region');
+            if (!fSel) return;
+            fSel.innerHTML = REGION_GROUPS.map(g =>
+                `<optgroup label="${esc(g.group)}">${g.items.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</optgroup>`
+            ).join('');
+        }
+
+        function renderCatalog() {
+            const q = ($('cat-search') ? $('cat-search').value : '').toLowerCase().trim();
+            if ($('cat-search-clear')) $('cat-search-clear').classList.toggle('hidden', !q);
+
+            document.querySelectorAll('.cat-seg').forEach(btn => {
+                const act = btn.getAttribute('data-filter') === catFilter;
+                btn.style.background = act ? '#FFFFFF' : 'transparent';
+                btn.style.color = act ? 'var(--azure)' : 'var(--slate)';
+                btn.style.boxShadow = act ? '0 4px 12px rgba(20,86,240,0.14)' : 'none';
+            });
+
+            document.querySelectorAll('.qfilter-pill').forEach(btn => {
+                const key = btn.getAttribute('data-qfilter');
+                const act = !!catQuick[key];
+                btn.style.background = act ? 'var(--azure)' : '#FFFFFF';
+                btn.style.color = act ? '#FFFFFF' : 'var(--slate)';
+                btn.style.borderColor = act ? 'var(--azure)' : 'rgba(20,86,240,0.14)';
+            });
+
+            const pillWrap = $('cat-region-pill-wrap');
+            const pillTxt = $('cat-region-pill-text');
+            if (pillWrap && pillTxt) {
+                pillWrap.classList.toggle('hidden', catRegion === 'all');
+                if (catRegion !== 'all') pillTxt.textContent = 'Wilayah: ' + getRegion(catRegion).name;
+            }
+
+            const titles = { all: catRegion === 'all' ? 'Katalog Properti' : getRegion(catRegion).name, subsidi: 'KPR Subsidi', komersil: 'Komersil & Cluster' };
+            if ($('cat-title')) $('cat-title').textContent = titles[catFilter] || 'Katalog Properti';
+            if ($('cat-sub')) $('cat-sub').textContent = catRegion === 'all' ? 'Pontianak, Kubu Raya & Kalimantan Barat' : getRegion(catRegion).group;
+
+            const list = state.properties.filter(p => {
+                if (catFilter === 'subsidi' && p.category !== 'KPR Subsidi') return false;
+                if (catFilter === 'komersil' && p.category !== 'Komersil') return false;
+                if (catQuick.ready && !p.ready) return false;
+                if (catQuick.under15) {
+                    const inst = parseRupiahNum(p.credit);
+                    if (!inst || inst > 1500000) return false;
+                }
+                if (catQuick.dpRingan) {
+                    const dpTxt = (p.dp || '').toLowerCase();
+                    const dpNum = parseRupiahNum(p.dp);
+                    if (!(dpTxt.includes('0%') || dpTxt.includes('tanpa dp') || dpTxt.includes('all-in') || dpTxt.includes('booking') || (dpNum > 0 && dpNum <= 5000000))) return false;
+                }
+                if (catRegion !== 'all' && p.regionId !== catRegion) return false;
+                if (q) {
+                    const hay = (p.name + ' ' + getRegion(p.regionId).name + ' ' + p.price + ' ' + p.dp + ' ' + p.category + ' ' + ((p.specs && p.specs.tipe) || '')).toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (catSort === 'price-asc') list.sort((a, b) => parseRupiahNum(a.price) - parseRupiahNum(b.price));
+            else if (catSort === 'price-desc') list.sort((a, b) => parseRupiahNum(b.price) - parseRupiahNum(a.price));
+            else if (catSort === 'credit-asc') list.sort((a, b) => parseRupiahNum(a.credit) - parseRupiahNum(b.credit));
+
+            if ($('cat-badge-count')) $('cat-badge-count').textContent = list.length + ' Unit';
+            if ($('cat-live-count')) $('cat-live-count').textContent = 'Menampilkan ' + list.length + ' dari ' + state.properties.length + ' properti';
+
+            const grid = $('cat-grid');
+            const empty = $('cat-empty');
+            if (!grid || !empty) return;
+
+            if (!list.length) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = list.map(p => {
+                const ph = normPhotos(p.photos, p.name);
+                const isSub = p.category === 'KPR Subsidi';
+                const isSold = p.status === 'Terjual';
+                const rName = getRegion(p.regionId).name;
+                const s = p.specs || {};
+                const waMsg = 'Halo ' + state.profile.name + ', saya tertarik dengan *' + p.name + '* (' + p.id + ') di ' + rName + ', harga ' + p.price + '. Boleh info detailnya?';
+
+                return `
+                <article class="prop-card overflow-hidden ${isSold ? 'opacity-65' : ''}">
+                    <div data-action="open-detail" data-id="${esc(p.id)}" class="relative aspect-[16/10] bg-[#E6F0FF] overflow-hidden cursor-pointer">
+                        <img src="${esc(ph[0].src)}" alt="${esc(p.name)}" class="w-full h-full object-cover">
+                        <div class="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white" style="background: ${isSub ? '#0EA5E9' : '#1456F0'};">${esc(p.category)}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white ${isSold ? 'text-red-600' : 'text-[#0E9F6E]'}">${esc(p.status)}</span>
+                            ${p.ready ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white text-[#1456F0]">Ready</span>' : ''}
+                        </div>
+                        <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background: rgba(6,14,31,0.72);">${ph.length} Foto</span>
+                    </div>
+                    <div class="p-4 space-y-2.5">
+                        <div>
+                            <p class="text-[11px] font-semibold" style="color: var(--azure);">${esc(rName)}</p>
+                            <h3 data-action="open-detail" data-id="${esc(p.id)}" class="font-display font-bold text-lg leading-snug cursor-pointer hover:text-[#1456F0]">${esc(p.name)}</h3>
+                        </div>
+                        <div class="rounded-2xl p-3 bg-[#F5F9FF] border border-[rgba(20,86,240,0.08)] flex items-center justify-between gap-2">
+                            <div>
+                                <p class="font-display font-bold text-lg leading-tight" style="color: var(--navy);">${esc(p.price)}</p>
+                                <p class="text-[11px] font-medium mt-0.5" style="color: var(--slate);">${esc(p.credit)}</p>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white border border-[rgba(20,86,240,0.12)] shrink-0" style="color: var(--azure);">${esc(p.dp)}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium" style="color: var(--slate);">
+                            ${s.lt ? '<span class="px-2 py-0.5 rounded-lg bg-[#F0F6FF]">LT ' + esc(s.lt) + '</span>' : ''}
+                            ${s.lb ? '<span class="px-2 py-0.5 rounded-lg bg-[#F0F6FF]">LB ' + esc(s.lb) + '</span>' : ''}
+                            ${s.kt ? '<span class="px-2 py-0.5 rounded-lg bg-[#F0F6FF]">' + esc(s.kt) + '</span>' : ''}
+                            ${s.km ? '<span class="px-2 py-0.5 rounded-lg bg-[#F0F6FF]">' + esc(s.km) + '</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <button type="button" data-action="open-detail" data-id="${esc(p.id)}" class="tactile flex-1 py-2.5 px-3 rounded-full text-xs font-bold bg-[#EAF2FF] hover:bg-[#DCEAFF]" style="color: var(--azure);">Lihat Detail</button>
+                            <a href="${esc(waUrl(waMsg))}" target="_blank" rel="noopener noreferrer" class="tactile btn-wa flex-1 py-2.5 px-3 rounded-full text-xs font-bold text-center">Tanya via WA</a>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function renderRegions() {
+            const q = ($('region-search') ? $('region-search').value : '').toLowerCase().trim();
+            const wrap = $('regions-container');
+            if (!wrap) return;
+            let html = '';
+            REGION_GROUPS.forEach(g => {
+                const items = g.items.filter(r => !q || r.name.toLowerCase().includes(q) || g.group.toLowerCase().includes(q));
+                if (!items.length) return;
+                html += `
+                <section class="space-y-2.5">
+                    <div class="flex items-center justify-between px-1">
+                        <h2 class="font-display font-bold text-sm">${esc(g.group)}</h2>
+                        <span class="text-[11px] font-semibold" style="color: var(--slate);">${items.length} Wilayah</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        ${items.map(r => {
+                            const cnt = state.properties.filter(p => p.regionId === r.id && p.status !== 'Terjual').length;
+                            return `
+                            <button type="button" data-action="pick-region" data-id="${esc(r.id)}"
+                                    class="bento-card tactile bg-white p-3.5 border border-[rgba(20,86,240,0.11)] flex items-center justify-between gap-2 text-left"
+                                    style="border-radius: 16px; box-shadow: var(--shadow-soft);">
+                                <span class="text-xs font-bold truncate">${esc(r.name)}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0" style="background: ${cnt > 0 ? '#EAF2FF' : '#F5F9FF'}; color: ${cnt > 0 ? 'var(--azure)' : 'var(--slate)'};">${cnt} Unit</span>
+                            </button>`;
+                        }).join('')}
+                    </div>
+                </section>`;
+            });
+            wrap.innerHTML = html || '<div class="bg-white rounded-2xl p-6 text-center text-xs" style="color: var(--slate);">Wilayah tidak ditemukan.</div>';
+        }
+
+        function renderConsult() {
+            const wrap = $('consult-cards');
+            if (wrap) {
+                const n = state.profile.name;
+                const topics = [
+                    { title: 'Jadwalkan Survei Lokasi', sub: 'Atur jadwal lihat unit langsung bersama agen', msg: 'Halo ' + n + ', saya ingin menjadwalkan survei lokasi perumahan. Kapan waktu yang tersedia?' },
+                    { title: 'Cek Kelayakan KPR / SLIK', sub: 'Konsultasi berkas & kelayakan pengajuan KPR bank', msg: 'Halo ' + n + ', saya ingin konsultasi cek kelayakan KPR dan SLIK OJK.' },
+                    { title: 'Konsultasi KPR Subsidi', sub: 'Info cicilan flat & syarat rumah subsidi Kalbar', msg: 'Halo ' + n + ', saya ingin tanya syarat dan berkas KPR Subsidi di Pontianak / Kalbar.' },
+                    { title: 'Info Promo & Ready Stock', sub: 'Daftar unit siap huni & promo DP ringan terbaru', msg: 'Halo ' + n + ', boleh minta info promo dan unit ready stock terbaru saat ini?' }
+                ];
+                wrap.innerHTML = topics.map(t => `
+                    <a href="${esc(waUrl(t.msg))}" target="_blank" rel="noopener noreferrer"
+                       class="bento-card tactile bg-white p-4 border border-[rgba(20,86,240,0.11)] flex flex-col justify-between gap-3"
+                       style="box-shadow: var(--shadow-soft);">
+                        <div>
+                            <h3 class="font-display font-bold text-sm">${esc(t.title)}</h3>
+                            <p class="text-[11px] mt-1 leading-relaxed" style="color: var(--slate);">${esc(t.sub)}</p>
+                        </div>
+                        <span class="text-xs font-bold text-[#0E9F6E]">Chat WhatsApp &rarr;</span>
+                    </a>
+                `).join('');
+            }
+            renderCustomLinksInto('consult-links-sec', 'consult-custom-links');
+        }
+
+        // =====================================================================
+        // 7. DETAIL SHEET + 15-PHOTO CAROUSEL + DARKROOM LIGHTBOX
+        // =====================================================================
+        function syncDetailGallery() {
+            const total = detPhotos.length || 1;
+            const cur = detPhotos[detIdx] || { label: 'Foto' };
+            if ($('det-counter')) $('det-counter').textContent = (detIdx + 1) + ' / ' + total;
+            if ($('det-room-pill')) $('det-room-pill').textContent = cur.label || ('Foto ' + (detIdx + 1));
+            if ($('det-prev')) $('det-prev').classList.toggle('hidden', total <= 1);
+            if ($('det-next')) $('det-next').classList.toggle('hidden', total <= 1);
+            document.querySelectorAll('#det-thumbs .det-thumb').forEach((btn, i) => {
+                btn.style.borderColor = i === detIdx ? 'var(--azure)' : 'transparent';
+                btn.style.opacity = i === detIdx ? '1' : '0.55';
+            });
+        }
+
+        function jumpDetSlide(index) {
+            if (!detPhotos.length) return;
+            detIdx = ((index % detPhotos.length) + detPhotos.length) % detPhotos.length;
+            const car = $('det-carousel');
+            if (car) car.scrollTo({ left: detIdx * car.clientWidth, behavior: 'smooth' });
+            syncDetailGallery();
+        }
+
+        function openDetail(id) {
+            const p = state.properties.find(x => x.id === id);
+            if (!p) return;
+
+            currentDetailId = p.id;
+            detPhotos = normPhotos(p.photos, p.name);
+            detIdx = 0;
+
+            const r = getRegion(p.regionId);
+            const isSub = p.category === 'KPR Subsidi';
+            const isSold = p.status === 'Terjual';
+
+            if ($('det-code')) $('det-code').textContent = p.id;
+
+            const car = $('det-carousel');
+            if (car) {
+                car.innerHTML = detPhotos.map((ph, i) => `
+                    <div class="snap-slide cursor-zoom-in" data-action="open-lightbox" data-index="${i}">
+                        <img src="${esc(ph.src)}" alt="${esc(ph.label)}" class="w-full h-full object-cover">
+                    </div>
+                `).join('');
+                car.scrollLeft = 0;
+            }
+
+            const thumbs = $('det-thumbs');
+            if (thumbs) {
+                thumbs.innerHTML = detPhotos.map((ph, i) => `
+                    <button type="button" data-action="det-jump" data-index="${i}"
+                            class="det-thumb w-14 h-10 rounded-lg shrink-0 overflow-hidden border-2 transition-all"
+                            style="border-color: ${i === 0 ? 'var(--azure)' : 'transparent'}; opacity: ${i === 0 ? '1' : '0.55'};">
+                        <img src="${esc(ph.src)}" alt="" class="w-full h-full object-cover">
+                    </button>
+                `).join('');
+            }
+            syncDetailGallery();
+
+            const vSec = $('det-video-sec');
+            if (vSec) {
+                const vInfo = parseVideoInfo(p.videoUrl);
+                if (vInfo) {
+                    vSec.classList.remove('hidden');
+                    if (vInfo.type === 'youtube') {
+                        vSec.innerHTML = `
+                        <div class="rounded-[18px] overflow-hidden border border-[rgba(20,86,240,0.16)] bg-[#060E1F] text-white">
+                            <div id="det-yt-stage" class="relative aspect-video bg-[#0B1B3A] flex flex-col items-center justify-center p-4 text-center gap-2.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1456F0] text-white">${esc(vInfo.label)}</span>
+                                <p class="font-display font-bold text-sm">Video Tour Unit &amp; Lingkungan</p>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-action="play-yt" data-yt="${esc(vInfo.id)}" class="tactile btn-azure px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">Putar Video Tour</button>
+                                    <a href="${esc(vInfo.url)}" target="_blank" rel="noopener noreferrer" class="tactile px-3 py-2 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25">Buka di YouTube</a>
+                                </div>
+                            </div>
+                        </div>`;
+                    } else {
+                        vSec.innerHTML = `
+                        <div class="rounded-[18px] p-3.5 bg-[#F5F9FF] border border-[rgba(20,86,240,0.16)] flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-10 h-10 rounded-xl btn-azure flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                </span>
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold uppercase tracking-wide block" style="color: var(--azure);">${esc(vInfo.label)}</span>
+                                    <p class="font-display font-bold text-xs truncate">Video Tour Unit &amp; Lingkungan</p>
+                                </div>
+                            </div>
+                            <a href="${esc(vInfo.url)}" target="_blank" rel="noopener noreferrer" class="tactile btn-azure px-3.5 py-2 rounded-full text-[11px] font-bold shrink-0">Tonton Video</a>
+                        </div>`;
+                    }
+                } else {
+                    vSec.classList.add('hidden');
+                    vSec.innerHTML = '';
+                }
+            }
+
+            if ($('det-badges')) {
+                $('det-badges').innerHTML =
+                    `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white" style="background: ${isSub ? '#0EA5E9' : '#1456F0'};">${esc(p.category)}</span>` +
+                    `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isSold ? 'bg-red-50 text-red-600' : 'bg-[#ECFDF5] text-[#0E9F6E]'}">${esc(p.status)}</span>` +
+                    (p.ready ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EAF2FF]" style="color: var(--azure);">Ready Stock</span>' : '');
+            }
+            if ($('det-title')) $('det-title').textContent = p.name;
+            if ($('det-region')) $('det-region').textContent = r.name + ', ' + r.group;
+
+            if ($('det-price-grid')) {
+                $('det-price-grid').innerHTML = `
+                    <div class="bg-white/90 rounded-xl p-3"><span class="text-[10px] font-medium block" style="color: var(--slate);">Harga Jual</span><span class="font-display font-bold text-lg block mt-0.5" style="color: var(--azure);">${esc(p.price)}</span></div>
+                    <div class="bg-white/90 rounded-xl p-3"><span class="text-[10px] font-medium block" style="color: var(--slate);">Estimasi Cicilan</span><span class="text-xs font-bold block mt-1">${esc(p.credit)}</span></div>
+                    <div class="bg-white/90 rounded-xl p-3"><span class="text-[10px] font-medium block" style="color: var(--slate);">Uang Muka / DP</span><span class="text-xs font-bold block mt-1">${esc(p.dp)}</span></div>
+                    <div class="bg-white/90 rounded-xl p-3"><span class="text-[10px] font-medium block" style="color: var(--slate);">Bank Rekanan</span><span class="text-[11px] font-medium block mt-1" style="color: var(--slate);">${esc(p.banks || 'BTN, BRI, BSI, Mandiri')}</span></div>`;
+            }
+
+            if ($('det-desc-sec') && $('det-desc')) {
+                $('det-desc-sec').classList.toggle('hidden', !p.desc);
+                $('det-desc').textContent = p.desc || '';
+            }
+
+            const s = p.specs || {};
+            const specPairs = [
+                ['Tipe', s.tipe], ['Luas Tanah', s.lt], ['Luas Bangunan', s.lb], ['Kamar Tidur', s.kt],
+                ['Kamar Mandi', s.km], ['Listrik', s.listrik], ['Sumber Air', s.air], ['Sertifikat', s.legal],
+                ['Carport', s.carport], ['Kondisi', s.kondisi]
+            ].filter(([, v]) => v);
+
+            if ($('det-specs-grid')) {
+                $('det-specs-grid').innerHTML = specPairs.map(([k, v]) =>
+                    `<div class="rounded-xl p-2.5 bg-[#F5F9FF] border border-[rgba(20,86,240,0.08)]"><span class="text-[10px] font-semibold uppercase block" style="color: var(--slate);">${esc(k)}</span><span class="text-xs font-bold block mt-0.5">${esc(v)}</span></div>`
+                ).join('');
+            }
+
+            const setEx = (wId, tId, val) => {
+                if ($(wId) && $(tId)) { $(wId).classList.toggle('hidden', !val); $(tId).textContent = val || ''; }
+            };
+            setEx('det-mat-wrap', 'det-mat', p.material);
+            setEx('det-fac-wrap', 'det-fac', p.facilities);
+            setEx('det-acc-wrap', 'det-acc', p.access);
+            if ($('det-extra-sec')) $('det-extra-sec').classList.toggle('hidden', !p.material && !p.facilities && !p.access);
+
+            if ($('det-shareloc-wa')) $('det-shareloc-wa').href = waUrl('Halo ' + state.profile.name + ', saya tertarik dengan *' + p.name + '* (' + p.id + ') di ' + r.name + ', harga ' + p.price + '. Mohon kirimkan shareloc dan jadwal survei.');
+            if ($('det-sticky-wa')) $('det-sticky-wa').href = waUrl('Halo ' + state.profile.name + ', saya ingin tanya detail unit *' + p.name + '* (' + p.id + ') di ' + r.name + ', harga ' + p.price + ' (' + p.credit + ').');
+
+            const sheet = $('detail-sheet');
+            if (sheet) {
+                sheet.classList.remove('hidden');
+                sheet.classList.add('flex');
+                if ($('det-scroll-body')) $('det-scroll-body').scrollTop = 0;
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeDetail() {
+            const sheet = $('detail-sheet');
+            if (!sheet) return;
+            sheet.classList.add('hidden');
+            sheet.classList.remove('flex');
+            if ($('det-video-sec')) $('det-video-sec').innerHTML = '';
+            document.body.style.overflow = '';
+            if (window.location.hash.startsWith('#unit=')) {
+                try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* ignore */ }
+            }
+        }
+
+        function openLightbox(index) {
+            if (!detPhotos.length) return;
+            lbIdx = (typeof index === 'number' && !isNaN(index)) ? index : detIdx;
+            lbZoomed = false;
+            renderLightbox();
+            const lb = $('lightbox');
+            if (lb) { lb.classList.remove('hidden'); lb.classList.add('flex'); }
+        }
+
+        function closeLightbox() {
+            const lb = $('lightbox');
+            if (!lb) return;
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+            lbZoomed = false;
+        }
+
+        function renderLightbox() {
+            const total = detPhotos.length || 1;
+            const cur = detPhotos[lbIdx] || detPhotos[0];
+            if (!cur) return;
+            if ($('lb-counter')) $('lb-counter').textContent = (lbIdx + 1) + ' / ' + total;
+            if ($('lb-caption')) $('lb-caption').textContent = cur.label || ('Foto ' + (lbIdx + 1));
+            const img = $('lb-img');
+            if (img) {
+                img.src = cur.src;
+                img.alt = cur.label || '';
+                img.classList.toggle('lb-zoomed', lbZoomed);
+            }
+            if ($('lb-zoom-btn')) $('lb-zoom-btn').textContent = lbZoomed ? 'Normal' : 'Zoom 2x';
+            if ($('lb-prev')) $('lb-prev').classList.toggle('hidden', total <= 1);
+            if ($('lb-next')) $('lb-next').classList.toggle('hidden', total <= 1);
+            const thumbs = $('lb-thumbs');
+            if (thumbs) {
+                thumbs.innerHTML = detPhotos.map((ph, i) => `
+                    <button type="button" data-action="lb-jump" data-index="${i}"
+                            class="w-11 h-8 rounded-md shrink-0 overflow-hidden border-2 transition-all"
+                            style="border-color: ${i === lbIdx ? '#38BDF8' : 'transparent'}; opacity: ${i === lbIdx ? '1' : '0.45'};">
+                        <img src="${esc(ph.src)}" alt="" class="w-full h-full object-cover">
+                    </button>
+                `).join('');
+            }
+        }
+
+        // =====================================================================
+        // 8. SECRET PIN LOCK, AGENT STUDIO & CAPTION GENERATOR
+        // =====================================================================
+        function openModal(id) {
+            const m = $(id);
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const m = $(id);
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.body.style.overflow = '';
+            pendingDelId = null;
+        }
+
+        function openPinModal() {
+            pinBuffer = '';
+            updatePinDots();
+            if ($('pin-err')) $('pin-err').classList.add('hidden');
+            openModal('pin-modal');
+        }
+
+        function updatePinDots() {
+            document.querySelectorAll('#pin-dots .pin-dot').forEach((dot, i) => {
+                const filled = i < pinBuffer.length;
+                dot.style.backgroundColor = filled ? 'var(--azure)' : 'transparent';
+                dot.style.borderColor = filled ? 'var(--azure)' : '#CBD5E1';
+                dot.style.transform = filled ? 'scale(1.15)' : 'scale(1)';
+            });
+        }
+
+        function verifyPin() {
+            if (pinBuffer === String(state.pin || '123456')) {
+                closeModal('pin-modal');
+                renderManageList();
+                renderProfileTab();
+                switchAgentTab('list');
+                openModal('agent-modal');
+                showToast('Mode Agen Terbuka');
+            } else {
+                if ($('pin-err')) $('pin-err').classList.remove('hidden');
+                const card = $('pin-card');
+                if (card) { card.classList.remove('pin-shake'); void card.offsetWidth; card.classList.add('pin-shake'); }
+                setTimeout(() => { pinBuffer = ''; updatePinDots(); }, 340);
+            }
+        }
+
+        function switchAgentTab(tab) {
+            document.querySelectorAll('.atab').forEach(btn => {
+                const act = btn.getAttribute('data-tab') === tab;
+                btn.style.background = act ? '#FFFFFF' : 'transparent';
+                btn.style.color = act ? 'var(--azure)' : 'var(--slate)';
+                btn.style.boxShadow = act ? '0 4px 10px rgba(20,86,240,0.12)' : 'none';
+            });
+            if ($('agent-list-tab')) $('agent-list-tab').classList.toggle('hidden', tab !== 'list');
+            if ($('prop-form')) $('prop-form').classList.toggle('hidden', tab !== 'form');
+            if ($('agent-profile-tab')) $('agent-profile-tab').classList.toggle('hidden', tab !== 'profile');
+            if ($('agent-backup-tab')) $('agent-backup-tab').classList.toggle('hidden', tab !== 'backup');
+        }
+
+        function renderFormPhotoGrid() {
+            if ($('f-photo-count')) $('f-photo-count').textContent = 'Foto Unit (' + formPhotos.length + ' / ' + MAX_PHOTOS + ')';
+            const grid = $('f-photo-grid');
+            if (!grid) return;
+            if (!formPhotos.length) {
+                grid.innerHTML = '<p class="col-span-full text-[11px] py-1" style="color: var(--slate);">Belum ada foto diupload (jika kosong, ilustrasi default akan digunakan).</p>';
+                return;
+            }
+            grid.innerHTML = formPhotos.map((ph, i) => `
+                <div class="rounded-xl border border-[rgba(20,86,240,0.12)] overflow-hidden bg-white flex flex-col">
+                    <div class="relative aspect-[4/3] bg-[#E6F0FF] overflow-hidden">
+                        <img src="${esc(ph.src)}" alt="" class="w-full h-full object-cover">
+                        ${i === 0 ? '<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold text-white" style="background: var(--azure);">Utama</span>' : ''}
+                        <button type="button" data-action="rm-form-photo" data-index="${i}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-slate-950/75 text-white text-xs flex items-center justify-center">&times;</button>
+                    </div>
+                    <div class="p-1.5 space-y-1">
+                        <input type="text" data-photo-label="${i}" value="${esc(ph.label)}" placeholder="Caption" class="soft-input w-full px-2 py-1 text-[10px]">
+                        ${i !== 0 ? '<button type="button" data-action="set-cover" data-index="' + i + '" class="text-[10px] font-bold underline" style="color: var(--azure);">Jadikan Utama</button>' : '<span class="text-[10px]" style="color: var(--slate);">Foto Sampul</span>'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resetForm() {
+            if ($('prop-form')) $('prop-form').reset();
+            if ($('f-id')) $('f-id').value = '';
+            formPhotos = [];
+            renderFormPhotoGrid();
+            if ($('f-edit-bar')) $('f-edit-bar').classList.add('hidden');
+            if ($('f-submit-btn')) $('f-submit-btn').textContent = 'Simpan Listing';
+        }
+
+        function loadFormEdit(id) {
+            const p = state.properties.find(x => x.id === id);
+            if (!p) return;
+            if ($('f-id')) $('f-id').value = p.id;
+            if ($('f-name')) $('f-name').value = p.name || '';
+            if ($('f-category')) $('f-category').value = p.category || 'KPR Subsidi';
+            if ($('f-status')) $('f-status').value = p.status || 'Tersedia';
+            if ($('f-region')) $('f-region').value = p.regionId || 'ptk-kota';
+            if ($('f-ready')) $('f-ready').checked = !!p.ready;
+            if ($('f-promo')) $('f-promo').checked = !!p.promo;
+            if ($('f-price')) $('f-price').value = p.price || '';
+            if ($('f-credit')) $('f-credit').value = p.credit || '';
+            if ($('f-dp')) $('f-dp').value = p.dp || '';
+            if ($('f-banks')) $('f-banks').value = p.banks || '';
+            const s = p.specs || {};
+            ['tipe', 'lt', 'lb', 'kt', 'km', 'listrik', 'air', 'legal', 'carport', 'kondisi'].forEach(k => {
+                if ($('f-' + k)) $('f-' + k).value = s[k] || '';
+            });
+            if ($('f-material')) $('f-material').value = p.material || '';
+            if ($('f-facilities')) $('f-facilities').value = p.facilities || '';
+            if ($('f-access')) $('f-access').value = p.access || '';
+            if ($('f-video')) $('f-video').value = p.videoUrl || '';
+            if ($('f-desc')) $('f-desc').value = p.desc || '';
+            if ($('f-priv-addr')) $('f-priv-addr').value = p.privAddr || '';
+            if ($('f-priv-maps')) $('f-priv-maps').value = p.privMaps || '';
+            formPhotos = normPhotos(p.photos, p.name).map(x => ({ ...x }));
+            renderFormPhotoGrid();
+            if ($('f-edit-bar')) $('f-edit-bar').classList.remove('hidden');
+            if ($('f-submit-btn')) $('f-submit-btn').textContent = 'Perbarui Listing';
+            switchAgentTab('form');
+        }
+
+        function renderManageList() {
+            const q = ($('manage-search') ? $('manage-search').value : '').toLowerCase().trim();
+            const list = state.properties.filter(p => !q || p.name.toLowerCase().includes(q) || getRegion(p.regionId).name.toLowerCase().includes(q));
+            const el = $('manage-list');
+            if (!el) return;
+            el.innerHTML = list.map(p => {
+                const ph = normPhotos(p.photos, p.name);
+                const isSold = p.status === 'Terjual';
+                const confirming = pendingDelId === p.id;
+                return `
+                <div class="rounded-2xl p-3 bg-[#F5F9FF] border border-[rgba(20,86,240,0.10)] space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img src="${esc(ph[0].src)}" alt="" class="w-12 h-10 rounded-xl object-cover shrink-0 bg-[#E6F0FF]">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold truncate">${esc(p.name)}</p>
+                                <p class="text-[11px] font-semibold truncate" style="color: var(--azure);">${esc(p.price)} &bull; ${esc(getRegion(p.regionId).name)}</p>
+                                <p class="text-[10px] font-semibold ${isSold ? 'text-red-600' : 'text-[#0E9F6E]'}">${esc(p.status)} &bull; ${ph.length} foto</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0 text-[10px]">
+                            <button type="button" data-action="toggle-status" data-id="${esc(p.id)}" class="tactile px-2 py-1 rounded-full bg-white border border-[rgba(20,86,240,0.14)] font-semibold">${isSold ? 'Aktif' : 'Terjual'}</button>
+                            <button type="button" data-action="edit-unit" data-id="${esc(p.id)}" class="tactile px-2 py-1 rounded-full bg-white border border-[rgba(20,86,240,0.14)] font-semibold">Edit</button>
+                            ${confirming
+                                ? '<button type="button" data-action="confirm-del" data-id="' + esc(p.id) + '" class="tactile px-2 py-1 rounded-full bg-red-600 text-white font-semibold">Ya?</button>'
+                                : '<button type="button" data-action="ask-del" data-id="' + esc(p.id) + '" class="px-1.5 py-1 text-red-600 font-semibold">Hapus</button>'}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 pt-1 border-t border-[rgba(20,86,240,0.08)]">
+                        <button type="button" data-action="open-caption" data-id="${esc(p.id)}" class="tactile flex-1 py-1.5 px-2.5 rounded-full bg-[#EAF2FF] text-[11px] font-bold text-center" style="color: var(--azure);">Buat Caption Promosi</button>
+                        <button type="button" data-action="copy-manage-link" data-id="${esc(p.id)}" class="tactile py-1.5 px-3 rounded-full bg-white border border-[rgba(20,86,240,0.14)] text-[11px] font-semibold" style="color: var(--navy);">Salin Link</button>
+                    </div>
+                    ${(p.privAddr || p.privMaps) ? `
+                    <div class="px-2.5 py-1.5 rounded-xl bg-white border border-[rgba(20,86,240,0.14)] text-[10px] flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="px-1.5 py-0.5 rounded-full bg-[#EAF2FF] font-bold shrink-0" style="color: var(--azure);">Privat</span>
+                            <span class="truncate">${esc(p.privAddr || 'Link Maps tersimpan')}</span>
+                        </div>
+                        ${p.privMaps ? '<a href="' + esc(p.privMaps) + '" target="_blank" rel="noopener noreferrer" class="underline font-bold shrink-0" style="color: var(--azure);">Maps</a>' : ''}
+                    </div>` : ''}
+                </div>`;
+            }).join('');
+        }
+
+        function renderProfileTab() {
+            const p = state.profile;
+            if ($('p-brand')) $('p-brand').value = p.brand;
+            if ($('p-name')) $('p-name').value = p.name;
+            if ($('p-sub')) $('p-sub').value = p.sub;
+            if ($('p-bio')) $('p-bio').value = p.bio;
+            if ($('p-wa')) $('p-wa').value = p.wa;
+            if ($('p-greet')) $('p-greet').value = p.greet || '';
+            if ($('p-wa-preview')) $('p-wa-preview').textContent = 'https://wa.me/' + normalizeWa(p.wa);
+            const av = $('p-avatar-preview');
+            if (av) {
+                if (p.avatar) av.innerHTML = `<img src="${esc(p.avatar)}" alt="" class="w-full h-full object-cover">`;
+                else av.textContent = (p.name || 'KH').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+            }
+            const ml = $('manage-links');
+            if (ml) {
+                ml.innerHTML = state.customLinks.map(l => `
+                    <div class="px-3 py-2 rounded-xl bg-[#F5F9FF] flex items-center justify-between gap-2 text-xs">
+                        <span class="truncate font-semibold">${esc(l.title)}</span>
+                        <button type="button" data-action="del-link" data-id="${esc(l.id)}" class="text-[11px] font-semibold text-red-600 shrink-0">Hapus</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function buildCaption(p, tpl) {
+            const rName = getRegion(p.regionId).name;
+            const s = p.specs || {};
+            const link = getUnitDeepLink(p.id);
+            const wa = 'https://wa.me/' + normalizeWa(state.profile.wa);
+            const specLine = [s.tipe ? 'Tipe ' + s.tipe : '', s.lt ? 'LT ' + s.lt : '', s.kt || '', s.km || '', s.legal || ''].filter(Boolean).join(' • ');
+
+            if (tpl === 'fb') {
+                return 'DIJUAL RUMAH ' + p.category.toUpperCase() + ' — ' + p.name.toUpperCase() + '\nLokasi: ' + rName + ', Kalimantan Barat\n\nHarga: ' + p.price + '\nCicilan: ' + p.credit + '\nDP: ' + p.dp + '\n' + (specLine ? 'Spesifikasi: ' + specLine + '\n' : '') + (p.access ? 'Akses: ' + p.access + '\n' : '') + '\nLihat foto lengkap & detail unit:\n' + link + '\n\nJadwal survei & shareloc resmi hubungi WA:\n' + wa + '\n(' + state.profile.name + ' - ' + state.profile.brand + ')';
+            }
+            if (tpl === 'ig') {
+                return p.name + ' — ' + rName + '\n(' + p.category + (p.ready ? ' • Ready Stock' : '') + ')\n\nHarga: ' + p.price + '\nCicilan: ' + p.credit + '\nDP: ' + p.dp + '\n' + (specLine ? 'Spek: ' + specLine + '\n' : '') + '\nCek detail & galeri foto lengkap di link:\n' + link + '\n\nMau survei lokasi? Langsung chat WA:\n' + wa + '\n\n#rumahpontianak #perumahanpontianak #kprsubsidipontianak #rumahkuburaya #propertikalbar #kalbarhunian';
+            }
+            return 'Halo Bapak/Ibu, rekomendasi hunian *' + p.category + '* di *' + rName + '*:\n\n*' + p.name + '*\n• Harga: *' + p.price + '*\n• Cicilan: *' + p.credit + '*\n• DP: *' + p.dp + '*\n' + (specLine ? '• Spek: ' + specLine + '\n' : '') + '\nLihat foto & detail lengkapnya di sini:\n' + link + '\n\nUntuk jadwal survei lokasi & shareloc resmi, silakan balas pesan ini atau klik WA:\n' + wa;
+        }
+
+        function openCaptionModal(id) {
+            const p = state.properties.find(x => x.id === id);
+            if (!p) return;
+            captionUnitId = p.id;
+            captionTpl = 'wa';
+            if ($('cap-unit-title')) $('cap-unit-title').textContent = p.name;
+            renderCaptionModal();
+            openModal('caption-modal');
+        }
+
+        function renderCaptionModal() {
+            const p = state.properties.find(x => x.id === captionUnitId);
+            if (!p) return;
+            document.querySelectorAll('.cap-tab').forEach(btn => {
+                const act = btn.getAttribute('data-tpl') === captionTpl;
+                btn.style.background = act ? '#FFFFFF' : 'transparent';
+                btn.style.color = act ? 'var(--azure)' : 'var(--slate)';
+                btn.style.boxShadow = act ? '0 4px 10px rgba(20,86,240,0.12)' : 'none';
+            });
+            if ($('cap-textarea')) $('cap-textarea').value = buildCaption(p, captionTpl);
+        }
+
+        function checkDeepLink() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                let unitId = params.get('unit');
+                if (!unitId && window.location.hash.startsWith('#unit=')) {
+                    unitId = decodeURIComponent(window.location.hash.slice(6));
+                }
+                if (unitId) {
+                    const found = state.properties.find(p => p.id.toLowerCase() === unitId.toLowerCase());
+                    if (found) openDetail(found.id);
+                }
+            } catch (e) { /* ignore */ }
+        }
+
+        // =====================================================================
+        // 9. CENTRALIZED EVENT DELEGATION (BOUND FIRST BEFORE STORAGE LOAD)
+        // =====================================================================
+        function bindAllEvents() {
+            document.addEventListener('click', async function (e) {
+                const el = e.target.closest('[data-action]');
+                if (!el) return;
+                const act = el.getAttribute('data-action');
+                const id = el.getAttribute('data-id');
+
+                if (act === 'close-overlay') {
+                    if (e.target === el) {
+                        const t = el.getAttribute('data-target');
+                        if (t === 'detail-sheet') closeDetail();
+                        else closeModal(t);
+                    }
+                    return;
+                }
+                if (act === 'close-modal') { closeModal(el.getAttribute('data-target')); return; }
+                if (act === 'nav') { switchView(el.getAttribute('data-view')); return; }
+
+                if (act === 'share-portfolio') {
+                    const url = window.location.href.split('#')[0];
+                    if (navigator.share) {
+                        navigator.share({ title: state.profile.brand, text: state.profile.bio, url }).catch(() => copyText(url, 'Link portfolio disalin'));
+                    } else {
+                        copyText(url, 'Link portfolio disalin');
+                    }
+                    return;
+                }
+
+                if (act === 'open-catalog') {
+                    const f = el.getAttribute('data-filter') || 'all';
+                    catFilter = f === 'ready' ? 'all' : f;
+                    catQuick = { under15: false, dpRingan: false, ready: f === 'ready' };
+                    catRegion = 'all';
+                    if ($('cat-search')) $('cat-search').value = '';
+                    switchView('catalog');
+                    return;
+                }
+
+                if (act === 'jump-search') {
+                    catFilter = 'all';
+                    catRegion = 'all';
+                    switchView('catalog');
+                    setTimeout(() => { if ($('cat-search')) $('cat-search').focus(); }, 180);
+                    return;
+                }
+
+                if (act === 'clear-search') {
+                    if ($('cat-search')) { $('cat-search').value = ''; $('cat-search').focus(); }
+                    renderCatalog();
+                    return;
+                }
+
+                if (act === 'set-cat-filter') { catFilter = el.getAttribute('data-filter') || 'all'; renderCatalog(); return; }
+                if (act === 'toggle-qfilter') {
+                    const key = el.getAttribute('data-qfilter');
+                    if (key in catQuick) catQuick[key] = !catQuick[key];
+                    renderCatalog();
+                    return;
+                }
+                if (act === 'clear-region') { catRegion = 'all'; renderCatalog(); return; }
+                if (act === 'reset-catalog') {
+                    catFilter = 'all';
+                    catRegion = 'all';
+                    catQuick = { under15: false, dpRingan: false, ready: false };
+                    catSort = 'newest';
+                    if ($('cat-sort')) $('cat-sort').value = 'newest';
+                    if ($('cat-search')) $('cat-search').value = '';
+                    renderCatalog();
+                    return;
+                }
+                if (act === 'pick-region') { catRegion = id || 'all'; catFilter = 'all'; if ($('cat-search')) $('cat-search').value = ''; switchView('catalog'); return; }
+
+                if (act === 'open-detail') { openDetail(id); return; }
+                if (act === 'close-detail') { closeDetail(); return; }
+                if (act === 'det-step') { jumpDetSlide(detIdx + (parseInt(el.getAttribute('data-dir'), 10) || 1)); return; }
+                if (act === 'det-jump') { jumpDetSlide(parseInt(el.getAttribute('data-index'), 10) || 0); return; }
+
+                if (act === 'open-lightbox') {
+                    const idxAttr = el.getAttribute('data-index');
+                    openLightbox(idxAttr !== null ? parseInt(idxAttr, 10) : detIdx);
+                    return;
+                }
+                if (act === 'close-lightbox') { closeLightbox(); return; }
+                if (act === 'lb-zoom') { lbZoomed = !lbZoomed; renderLightbox(); return; }
+                if (act === 'lb-step') {
+                    lbZoomed = false;
+                    lbIdx = (lbIdx + (parseInt(el.getAttribute('data-dir'), 10) || 1) + detPhotos.length) % detPhotos.length;
+                    renderLightbox();
+                    return;
+                }
+                if (act === 'lb-jump') { lbZoomed = false; lbIdx = parseInt(el.getAttribute('data-index'), 10) || 0; renderLightbox(); return; }
+
+                if (act === 'play-yt') {
+                    const ytId = el.getAttribute('data-yt');
+                    const stage = $('det-yt-stage');
+                    if (ytId && stage) {
+                        stage.className = 'aspect-video w-full bg-black';
+                        stage.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' + esc(ytId) + '?autoplay=1&rel=0" title="Video Tour" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+                    }
+                    return;
+                }
+
+                if (act === 'copy-unit-link') {
+                    const p = state.properties.find(x => x.id === currentDetailId);
+                    if (!p) return;
+                    const link = getUnitDeepLink(p.id);
+                    const txt = p.name + ' (' + p.category + ') — ' + getRegion(p.regionId).name + '\nHarga: ' + p.price + ' | ' + p.credit + '\nDetail unit: ' + link;
+                    if (navigator.share) {
+                        navigator.share({ title: p.name, text: txt, url: link }).catch(() => copyText(link, 'Link khusus unit disalin'));
+                    } else {
+                        copyText(link, 'Link khusus unit disalin');
+                    }
+                    return;
+                }
+
+                if (act === 'copy-manage-link') {
+                    const p = state.properties.find(x => x.id === id);
+                    if (p) copyText(getUnitDeepLink(p.id), 'Link khusus unit disalin');
+                    return;
+                }
+                if (act === 'open-caption') { openCaptionModal(id); return; }
+                if (act === 'cap-tpl') { captionTpl = el.getAttribute('data-tpl') || 'wa'; renderCaptionModal(); return; }
+                if (act === 'copy-caption') {
+                    const txt = $('cap-textarea') ? $('cap-textarea').value : '';
+                    if (txt) copyText(txt, 'Caption promosi disalin!');
+                    return;
+                }
+
+                if (act === 'secret-tap') {
+                    secretTapCount += 1;
+                    clearTimeout(secretTapTimer);
+                    if (secretTapCount >= 5) {
+                        secretTapCount = 0;
+                        openPinModal();
+                    } else {
+                        secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 3000);
+                    }
+                    return;
+                }
+
+                if (act === 'pin-key') {
+                    if (pinBuffer.length >= 6) return;
+                    if ($('pin-err')) $('pin-err').classList.add('hidden');
+                    pinBuffer += el.getAttribute('data-key') || '';
+                    updatePinDots();
+                    if (pinBuffer.length === 6) setTimeout(verifyPin, 120);
+                    return;
+                }
+                if (act === 'pin-back') { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); return; }
+
+                if (act === 'lock-agent') {
+                    closeModal('agent-modal');
+                    if (window.location.hash === '#agen') {
+                        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (err) { /* ignore */ }
+                    }
+                    showToast('Mode Agen dikunci');
+                    return;
+                }
+
+                if (act === 'agent-tab') { switchAgentTab(el.getAttribute('data-tab')); return; }
+                if (act === 'new-unit') { resetForm(); switchAgentTab('form'); return; }
+                if (act === 'reset-form') { resetForm(); return; }
+                if (act === 'rm-form-photo') { formPhotos.splice(parseInt(el.getAttribute('data-index'), 10), 1); renderFormPhotoGrid(); return; }
+                if (act === 'set-cover') {
+                    const i = parseInt(el.getAttribute('data-index'), 10);
+                    if (i > 0 && i < formPhotos.length) { const [it] = formPhotos.splice(i, 1); formPhotos.unshift(it); renderFormPhotoGrid(); }
+                    return;
+                }
+                if (act === 'toggle-status') {
+                    const p = state.properties.find(x => x.id === id);
+                    if (!p) return;
+                    p.status = p.status === 'Terjual' ? 'Tersedia' : 'Terjual';
+                    await saveState(state);
+                    renderManageList(); renderHome();
+                    if (activeView === 'catalog') renderCatalog();
+                    showToast('Status: ' + p.status);
+                    return;
+                }
+                if (act === 'edit-unit') { loadFormEdit(id); return; }
+                if (act === 'ask-del') { pendingDelId = id; renderManageList(); return; }
+                if (act === 'confirm-del') {
+                    state.properties = state.properties.filter(x => x.id !== id);
+                    pendingDelId = null;
+                    await saveState(state);
+                    renderManageList(); renderHome();
+                    if (activeView === 'catalog') renderCatalog();
+                    showToast('Listing dihapus');
+                    return;
+                }
+                if (act === 'clear-avatar') {
+                    state.profile.avatar = '';
+                    await saveState(state);
+                    renderProfileTab(); renderHome();
+                    showToast('Foto profil dihapus');
+                    return;
+                }
+                if (act === 'add-link') {
+                    const title = $('l-title') ? $('l-title').value.trim() : '';
+                    const url = $('l-url') ? $('l-url').value.trim() : '';
+                    if (!title || !url) return showToast('Isi label dan URL');
+                    state.customLinks.push({ id: 'lk-' + Date.now(), title, url });
+                    if ($('l-title')) $('l-title').value = '';
+                    if ($('l-url')) $('l-url').value = '';
+                    await saveState(state); renderHome(); renderProfileTab();
+                    if (activeView === 'consult') renderConsult();
+                    showToast('Tautan ditambahkan');
+                    return;
+                }
+                if (act === 'del-link') {
+                    state.customLinks = state.customLinks.filter(x => x.id !== id);
+                    await saveState(state); renderHome(); renderProfileTab();
+                    if (activeView === 'consult') renderConsult();
+                    showToast('Tautan dihapus');
+                    return;
+                }
+                if (act === 'export-json') {
+                    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a'); a.href = url; a.download = 'kalbarhunian-backup.json';
+                    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                    URL.revokeObjectURL(url); showToast('Backup JSON diunduh');
+                    return;
+                }
+                if (act === 'ask-reset-demo') {
+                    if ($('reset-demo-box')) {
+                        $('reset-demo-box').innerHTML = '<div class="flex items-center gap-2"><button type="button" data-action="confirm-reset-demo" class="tactile px-3.5 py-2 rounded-full text-xs font-bold bg-red-600 text-white">Ya, Reset</button><button type="button" data-action="cancel-reset-demo" class="tactile px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F0F6FF]">Batal</button></div>';
+                    }
+                    return;
+                }
+                if (act === 'cancel-reset-demo') {
+                    if ($('reset-demo-box')) {
+                        $('reset-demo-box').innerHTML = '<button type="button" data-action="ask-reset-demo" class="text-xs font-semibold text-red-600 underline">Reset Data Sampel</button><button type="button" data-action="lock-agent" class="tactile px-4 py-2 rounded-full text-xs font-bold bg-[#0B1B3A] text-white">Kunci &amp; Keluar</button>';
+                    }
+                    return;
+                }
+                if (act === 'confirm-reset-demo') {
+                    state = createDefaultState();
+                    await clearState();
+                    renderHome(); renderManageList(); renderProfileTab();
+                    if (activeView === 'catalog') renderCatalog();
+                    showToast('Data sampel dipulihkan');
+                    return;
+                }
+            });
+
+            // Carousel scroll sync
+            const car = $('det-carousel');
+            if (car) {
+                let st = null;
+                car.addEventListener('scroll', function () {
+                    clearTimeout(st);
+                    st = setTimeout(() => {
+                        if (!car.clientWidth) return;
+                        const i = Math.round(car.scrollLeft / car.clientWidth);
+                        if (i !== detIdx && i >= 0 && i < detPhotos.length) { detIdx = i; syncDetailGallery(); }
+                    }, 60);
+                }, { passive: true });
+            }
+
+            // Lightbox touch swipe & click zoom
+            const lbStage = $('lb-stage');
+            if (lbStage) {
+                lbStage.addEventListener('touchstart', (e) => { if (e.touches && e.touches.length === 1) lbTouchX = e.touches[0].clientX; }, { passive: true });
+                lbStage.addEventListener('touchend', (e) => {
+                    if (lbZoomed || !e.changedTouches || !e.changedTouches.length) return;
+                    const dx = e.changedTouches[0].clientX - lbTouchX;
+                    if (Math.abs(dx) > 45 && detPhotos.length > 1) {
+                        lbIdx = (lbIdx + (dx < 0 ? 1 : -1) + detPhotos.length) % detPhotos.length;
+                        renderLightbox();
+                    }
+                }, { passive: true });
+            }
+            if ($('lb-img')) $('lb-img').addEventListener('click', () => { lbZoomed = !lbZoomed; renderLightbox(); });
+
+            // Input & change listeners
+            if ($('cat-search')) $('cat-search').addEventListener('input', renderCatalog);
+            if ($('cat-sort')) $('cat-sort').addEventListener('change', function () { catSort = this.value; renderCatalog(); });
+            if ($('region-search')) $('region-search').addEventListener('input', renderRegions);
+            if ($('manage-search')) $('manage-search').addEventListener('input', renderManageList);
+            if ($('p-wa')) $('p-wa').addEventListener('input', function () {
+                if ($('p-wa-preview')) $('p-wa-preview').textContent = 'https://wa.me/' + normalizeWa(this.value);
+            });
+            if ($('f-photo-grid')) $('f-photo-grid').addEventListener('input', (e) => {
+                const idx = e.target.getAttribute('data-photo-label');
+                if (idx !== null && formPhotos[idx]) formPhotos[idx].label = e.target.value;
+            });
+
+            if ($('p-avatar-file')) $('p-avatar-file').addEventListener('change', async (e) => {
+                const f = e.target.files && e.target.files[0];
+                if (!f) return;
+                try {
+                    state.profile.avatar = await compressImage(f, 360, 0.82);
+                    await saveState(state);
+                    renderProfileTab(); renderHome();
+                    showToast('Foto profil diperbarui');
+                } catch (err) { showToast('Gagal memproses foto'); }
+                e.target.value = '';
+            });
+
+            if ($('consult-form')) $('consult-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nama = $('c-name') ? $('c-name').value.trim() : '';
+                const msg = $('c-msg') ? $('c-msg').value.trim() : '';
+                if (!msg) return;
+                const full = nama ? ('Halo ' + state.profile.name + ', saya ' + nama + '.\n' + msg) : ('Halo ' + state.profile.name + ',\n' + msg);
+                window.open(waUrl(full), '_blank', 'noopener,noreferrer');
+            });
+
+            if ($('f-photo-file')) $('f-photo-file').addEventListener('change', async (e) => {
+                const files = Array.from(e.target.files || []);
+                if (!files.length) return;
+                const rem = MAX_PHOTOS - formPhotos.length;
+                if (rem <= 0) { showToast('Maksimal 15 foto per unit'); e.target.value = ''; return; }
+                const batch = files.slice(0, rem);
+                showToast('Memproses ' + batch.length + ' foto...');
+                for (const f of batch) {
+                    try {
+                        const dataUrl = await compressImage(f, 1080, 0.78);
+                        formPhotos.push({ src: dataUrl, label: formPhotos.length === 0 ? 'Fasad Depan' : 'Foto ' + (formPhotos.length + 1) });
+                    } catch (err) { /* skip */ }
+                }
+                renderFormPhotoGrid();
+                showToast('Foto ditambahkan');
+                e.target.value = '';
+            });
+
+            if ($('prop-form')) $('prop-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const editId = $('f-id') ? $('f-id').value : '';
+                const name = $('f-name') ? $('f-name').value.trim() : '';
+                const photos = formPhotos.length
+                    ? formPhotos.map(x => ({ src: x.src, label: (x.label || '').trim() || 'Foto' }))
+                    : createPhotoSet(name || 'Hunian', state.properties.length);
+                const specs = {};
+                ['tipe', 'lt', 'lb', 'kt', 'km', 'listrik', 'air', 'legal', 'carport', 'kondisi'].forEach(k => {
+                    specs[k] = $('f-' + k) ? $('f-' + k).value.trim() : '';
+                });
+                const item = {
+                    id: editId || ('KH-' + String(state.properties.length + 1).padStart(2, '0')),
+                    name, category: $('f-category').value, status: $('f-status').value,
+                    ready: $('f-ready').checked, promo: $('f-promo').checked, regionId: $('f-region').value,
+                    price: $('f-price').value.trim(), credit: $('f-credit').value.trim(),
+                    dp: $('f-dp').value.trim(), banks: $('f-banks').value.trim(), specs,
+                    material: $('f-material').value.trim(), facilities: $('f-facilities').value.trim(),
+                    access: $('f-access').value.trim(), videoUrl: $('f-video') ? $('f-video').value.trim() : '',
+                    desc: $('f-desc').value.trim(), privAddr: $('f-priv-addr').value.trim(),
+                    privMaps: $('f-priv-maps').value.trim(), photos
+                };
+                if (editId) {
+                    const idx = state.properties.findIndex(x => x.id === editId);
+                    if (idx !== -1) state.properties[idx] = item;
+                    showToast('Listing diperbarui');
+                } else {
+                    state.properties.unshift(item);
+                    showToast('Listing ditambahkan');
+                }
+                await saveState(state);
+                resetForm(); renderHome(); renderManageList();
+                if (activeView === 'catalog') renderCatalog();
+                if ($('agent-saved-banner')) {
+                    $('agent-saved-banner').classList.remove('hidden');
+                    if ($('saved-caption-btn')) $('saved-caption-btn').setAttribute('data-id', item.id);
+                    if ($('saved-link-btn')) $('saved-link-btn').setAttribute('data-id', item.id);
+                }
+                switchAgentTab('list');
+            });
+
+            if ($('profile-form')) $('profile-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                state.profile = {
+                    ...state.profile,
+                    brand: $('p-brand').value.trim(),
+                    name: $('p-name').value.trim(),
+                    sub: $('p-sub').value.trim(),
+                    bio: $('p-bio').value.trim(),
+                    wa: normalizeWa($('p-wa').value),
+                    greet: $('p-greet').value.trim()
+                };
+                await saveState(state);
+                renderHome();
+                showToast('Profil & WA disimpan');
+            });
+
+            if ($('pin-change-form')) $('pin-change-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const p1 = $('pin-new').value.trim();
+                const p2 = $('pin-confirm').value.trim();
+                if (!/^\d{6}$/.test(p1)) return showToast('PIN harus 6 digit angka');
+                if (p1 !== p2) return showToast('Konfirmasi PIN tidak cocok');
+                state.pin = p1;
+                await saveState(state);
+                $('pin-new').value = '';
+                $('pin-confirm').value = '';
+                showToast('PIN berhasil diubah');
+            });
+
+            if ($('import-json-file')) $('import-json-file').addEventListener('change', (e) => {
+                const f = e.target.files && e.target.files[0];
+                if (!f) return;
+                const r = new FileReader();
+                r.onload = async (ev) => {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        if (parsed && parsed.profile && Array.isArray(parsed.properties)) {
+                            state = parsed;
+                            if (!state.pin) state.pin = '123456';
+                            await saveState(state);
+                            renderHome(); renderManageList(); renderProfileTab();
+                            if (activeView === 'catalog') renderCatalog();
+                            showToast('Backup JSON dipulihkan');
+                        } else showToast('Format JSON tidak valid');
+                    } catch (err) { showToast('Gagal membaca file JSON'); }
+                };
+                r.readAsText(f);
+                e.target.value = '';
+            });
+
+            window.addEventListener('hashchange', () => {
+                if (window.location.hash === '#agen') openPinModal();
+                else if (window.location.hash.startsWith('#unit=')) checkDeepLink();
+            });
+        }
+
+        // =====================================================================
+        // 10. INIT APP (BIND EVENTS FIRST -> RENDER -> LOAD STORAGE)
+        // =====================================================================
+        async function initApp() {
+            bindAllEvents();
+            populateRegionSelect();
+            renderFormPhotoGrid();
+            switchView('home');
+
+            const saved = await loadState();
+            if (saved && saved.profile && Array.isArray(saved.properties)) {
+                state = saved;
+                if (!state.pin) state.pin = '123456';
+                renderHome();
+            }
+
+            if (window.location.hash === '#agen') openPinModal();
+            else checkDeepLink();
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+        else initApp();
+    })();
+    </script>
+</body>
+</html>
