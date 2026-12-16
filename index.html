@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>KalbarHunian — Portfolio Agen Properti Pontianak &amp; Kalbar</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -218,15 +219,15 @@
 
             <div class="grid grid-cols-3 gap-2 mt-4">
                 <div class="rounded-2xl bg-white/15 border border-white/20 px-2.5 py-2.5 text-center">
-                    <p id="stat-total" class="font-display font-bold text-lg leading-none">12</p>
+                    <p id="stat-total" class="font-display font-bold text-lg leading-none">0</p>
                     <p class="text-[11px] text-white/85 mt-1">Total Unit</p>
                 </div>
                 <div class="rounded-2xl bg-white/15 border border-white/20 px-2.5 py-2.5 text-center">
-                    <p id="stat-subsidi" class="font-display font-bold text-lg leading-none">6</p>
+                    <p id="stat-subsidi" class="font-display font-bold text-lg leading-none">0</p>
                     <p class="text-[11px] text-white/85 mt-1">Subsidi</p>
                 </div>
                 <div class="rounded-2xl bg-white/15 border border-white/20 px-2.5 py-2.5 text-center">
-                    <p id="stat-komersil" class="font-display font-bold text-lg leading-none">6</p>
+                    <p id="stat-komersil" class="font-display font-bold text-lg leading-none">0</p>
                     <p class="text-[11px] text-white/85 mt-1">Komersil</p>
                 </div>
             </div>
@@ -254,7 +255,7 @@
                     <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                     </span>
-                    <span id="bento-cnt-sub" class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">6 Unit</span>
+                    <span id="bento-cnt-sub" class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">0 Unit</span>
                 </div>
                 <h2 class="font-display font-bold text-base mt-3.5 leading-tight">KPR Subsidi</h2>
                 <p class="text-[11px] text-white/85 mt-0.5">Cicilan flat pemerintah</p>
@@ -267,7 +268,7 @@
                     <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01"/></svg>
                     </span>
-                    <span id="bento-cnt-kom" class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">6 Unit</span>
+                    <span id="bento-cnt-kom" class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">0 Unit</span>
                 </div>
                 <h2 class="font-display font-bold text-base mt-3.5 leading-tight">Komersil &amp; Cluster</h2>
                 <p class="text-[11px] text-white/85 mt-0.5">Hunian strategis modern</p>
@@ -293,7 +294,7 @@
                 </span>
                 <div class="min-w-0">
                     <p class="font-display font-bold text-sm leading-tight truncate">Ready Stock &amp; Promo</p>
-                    <p id="bento-cnt-ready" class="text-[11px] mt-0.5 text-[#0E9F6E] font-semibold truncate">7 Unit tersedia</p>
+                    <p id="bento-cnt-ready" class="text-[11px] mt-0.5 text-[#0E9F6E] font-semibold truncate">0 Unit tersedia</p>
                 </div>
             </button>
         </section>
@@ -336,7 +337,7 @@
                     <h1 id="cat-title" class="font-display font-bold text-xl leading-tight">Katalog Properti</h1>
                     <p id="cat-sub" class="text-[11px] mt-0.5" style="color: var(--slate);">Pontianak, Kubu Raya &amp; Kalimantan Barat</p>
                 </div>
-                <span id="cat-badge-count" class="px-3 py-1 rounded-full text-xs font-bold bg-[#EAF2FF] shrink-0" style="color: var(--azure);">12 Unit</span>
+                <span id="cat-badge-count" class="px-3 py-1 rounded-full text-xs font-bold bg-[#EAF2FF] shrink-0" style="color: var(--azure);">0 Unit</span>
             </div>
 
             <div class="relative">
@@ -371,7 +372,7 @@
             </div>
 
             <div class="flex items-center justify-between gap-2 pt-1 border-t border-[rgba(20,86,240,0.08)]">
-                <span id="cat-live-count" class="text-[11px] font-semibold" style="color: var(--slate);">Menampilkan 12 dari 12 properti</span>
+                <span id="cat-live-count" class="text-[11px] font-semibold" style="color: var(--slate);">Memuat properti...</span>
                 <select id="cat-sort" aria-label="Urutkan properti" class="soft-input px-2.5 py-1.5 text-[11px] font-semibold bg-[#F5F9FF]">
                     <option value="newest">Urut: Terbaru</option>
                     <option value="price-asc">Harga Terendah</option>
@@ -575,10 +576,10 @@
         </div>
     </div>
 
-    <!-- ==================== 6-DIGIT PIN LOCK MODAL ==================== -->
-    <div id="pin-modal" data-action="close-overlay" data-target="pin-modal"
+    <!-- ==================== SUPABASE AUTH LOGIN MODAL ==================== -->
+    <div id="auth-modal" data-action="close-overlay" data-target="auth-modal"
          class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#060E1F]/65 backdrop-blur-md p-4">
-        <div id="pin-card" class="w-full max-w-[330px] bg-white rounded-[26px] p-5 shadow-2xl space-y-4">
+        <div id="auth-card" class="w-full max-w-[350px] bg-white rounded-[26px] p-5 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <span class="w-9 h-9 rounded-2xl bg-[#EAF2FF] flex items-center justify-center" style="color: var(--azure);">
@@ -586,36 +587,32 @@
                     </span>
                     <div>
                         <h3 class="font-display font-bold text-base leading-tight">Akses Khusus Agen</h3>
-                        <p class="text-[11px]" style="color: var(--slate);">Masukkan 6 digit PIN</p>
+                        <p class="text-[11px]" style="color: var(--slate);">Login Supabase Auth</p>
                     </div>
                 </div>
-                <button type="button" data-action="close-modal" data-target="pin-modal" class="tactile w-8 h-8 rounded-full bg-[#F0F6FF] flex items-center justify-center text-base font-bold" style="color: var(--slate);">&times;</button>
+                <button type="button" data-action="close-modal" data-target="auth-modal" class="tactile w-8 h-8 rounded-full bg-[#F0F6FF] flex items-center justify-center text-base font-bold" style="color: var(--slate);">&times;</button>
             </div>
-            <div id="pin-dots" class="flex items-center justify-center gap-3 py-1.5">
-                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
-                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
-                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
-                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
-                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
-                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] transition-all"></span>
-            </div>
-            <p id="pin-err" class="hidden text-center text-[11px] font-semibold text-red-600 -mt-1">PIN salah, coba lagi.</p>
-            <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-action="pin-key" data-key="1" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">1</button>
-                <button type="button" data-action="pin-key" data-key="2" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">2</button>
-                <button type="button" data-action="pin-key" data-key="3" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">3</button>
-                <button type="button" data-action="pin-key" data-key="4" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">4</button>
-                <button type="button" data-action="pin-key" data-key="5" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">5</button>
-                <button type="button" data-action="pin-key" data-key="6" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">6</button>
-                <button type="button" data-action="pin-key" data-key="7" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">7</button>
-                <button type="button" data-action="pin-key" data-key="8" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">8</button>
-                <button type="button" data-action="pin-key" data-key="9" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">9</button>
-                <button type="button" data-action="close-modal" data-target="pin-modal" class="tactile h-12 rounded-2xl bg-[#F0F6FF] text-xs font-bold" style="color: var(--slate);">Batal</button>
-                <button type="button" data-action="pin-key" data-key="0" class="tactile h-12 rounded-2xl bg-[#F5F9FF] hover:bg-[#EAF2FF] font-display font-bold text-lg">0</button>
-                <button type="button" data-action="pin-back" aria-label="Hapus digit" class="tactile h-12 rounded-2xl bg-[#F0F6FF] flex items-center justify-center">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+
+            <form id="auth-form" class="space-y-3">
+                <div class="space-y-1">
+                    <label for="auth-email" class="text-[11px] font-semibold block" style="color: var(--slate);">Email Agen</label>
+                    <input type="email" id="auth-email" required autocomplete="email" placeholder="h.novus.r@gmail.com" class="soft-input w-full px-3.5 py-2.5 text-xs">
+                </div>
+                <div class="space-y-1">
+                    <label for="auth-pass" class="text-[11px] font-semibold block" style="color: var(--slate);">Password</label>
+                    <div class="relative">
+                        <input type="password" id="auth-pass" required autocomplete="current-password" placeholder="Masukkan password" class="soft-input w-full pl-3.5 pr-10 py-2.5 text-xs">
+                        <button type="button" data-action="toggle-auth-pass" aria-label="Tampilkan password"
+                                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-[11px]" style="color: var(--slate);">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <p id="auth-err" class="hidden text-[11px] font-semibold text-red-600 bg-red-50 px-3 py-2 rounded-xl"></p>
+                <button type="submit" id="auth-submit-btn" class="tactile btn-azure w-full py-3 rounded-full text-xs font-bold">
+                    Masuk ke Agent Studio
                 </button>
-            </div>
+            </form>
         </div>
     </div>
 
@@ -624,11 +621,15 @@
          class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-[#060E1F]/60 backdrop-blur-sm">
         <div class="w-full max-w-[540px] h-[94vh] sm:h-[90vh] bg-white rounded-t-[26px] sm:rounded-[26px] flex flex-col overflow-hidden shadow-2xl sheet-enter">
             <div class="px-4 py-3.5 border-b border-[rgba(20,86,240,0.10)] flex items-center justify-between gap-2 bg-[#F5F9FF] shrink-0">
-                <div>
-                    <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--azure);">Agent Studio</p>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--azure);">Agent Studio</p>
+                        <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#ECFDF5] text-[#0E9F6E]">Cloud Sync</span>
+                    </div>
                     <h2 class="font-display font-bold text-lg leading-tight">Kelola Portfolio</h2>
+                    <p id="agent-email-badge" class="text-[10px] font-medium truncate" style="color: var(--slate);"></p>
                 </div>
-                <button type="button" data-action="lock-agent" class="tactile px-3.5 py-2 rounded-full bg-[#0B1B3A] text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                <button type="button" data-action="lock-agent" class="tactile px-3.5 py-2 rounded-full bg-[#0B1B3A] text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     <span>Kunci &amp; Keluar</span>
                 </button>
@@ -647,7 +648,7 @@
                 <!-- TAB 1: LISTING -->
                 <div id="agent-list-tab" class="space-y-3">
                     <div id="agent-saved-banner" class="hidden rounded-2xl p-3 bg-[#ECFDF5] border border-[#10B981]/30 flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-[#0E9F6E]">Unit berhasil disimpan!</span>
+                        <span class="text-xs font-bold text-[#0E9F6E]">Unit tersimpan ke Cloud!</span>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" id="saved-caption-btn" data-action="open-caption" data-id="" class="tactile px-3 py-1.5 rounded-full bg-[#0E9F6E] text-white text-[11px] font-bold">Buat Caption</button>
                             <button type="button" id="saved-link-btn" data-action="copy-manage-link" data-id="" class="tactile px-2.5 py-1.5 rounded-full bg-white text-[#0E9F6E] text-[11px] font-bold">Salin Link</button>
@@ -656,6 +657,11 @@
                     <div class="flex items-center gap-2">
                         <input type="text" id="manage-search" placeholder="Cari listing..." class="soft-input flex-1 px-3.5 py-2 text-xs">
                         <button type="button" data-action="new-unit" class="tactile btn-azure px-3.5 py-2 rounded-full text-xs font-semibold shrink-0">+ Tambah</button>
+                    </div>
+                    <div id="agent-empty-seed" class="hidden rounded-2xl p-4 bg-[#EAF2FF] border border-[rgba(20,86,240,0.20)] space-y-2.5 text-center">
+                        <p class="font-display font-bold text-sm" style="color: var(--navy);">Database Cloud Masih Kosong</p>
+                        <p class="text-[11px] leading-relaxed" style="color: var(--slate);">Isi otomatis 12 unit sampel Pontianak &amp; Kalbar ke Supabase untuk langsung mengetes katalog, atau tambah unit baru secara manual.</p>
+                        <button type="button" data-action="seed-samples" class="tactile btn-azure px-4 py-2.5 rounded-full text-xs font-bold">Isi 12 Unit Contoh Kalbar ke Cloud</button>
                     </div>
                     <div id="manage-list" class="space-y-2.5"></div>
                 </div>
@@ -672,7 +678,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <div>
                                 <p id="f-photo-count" class="text-xs font-bold">Foto Unit (0 / 15)</p>
-                                <p class="text-[11px]" style="color: var(--slate);">Upload dari galeri HP (kompresi otomatis)</p>
+                                <p class="text-[11px]" style="color: var(--slate);">Upload dari galeri HP (kompresi &amp; simpan ke Cloud)</p>
                             </div>
                             <label class="tactile btn-azure px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer shrink-0">
                                 + Upload Foto
@@ -733,12 +739,12 @@
                     </div>
 
                     <div class="rounded-2xl p-3.5 bg-[#EAF2FF] border border-[rgba(20,86,240,0.20)] space-y-2">
-                        <p class="text-[10px] font-bold uppercase" style="color: var(--azure);">Privat — Tidak Tampil di Pelanggan (Opsional)</p>
+                        <p class="text-[10px] font-bold uppercase" style="color: var(--azure);">Privat — Terkunci di Server (Tidak Tampil di Pelanggan)</p>
                         <input type="text" id="f-priv-addr" placeholder="Alamat Detail Internal (Privat)" class="soft-input w-full px-3 py-2 text-xs bg-white">
                         <input type="url" id="f-priv-maps" placeholder="Link Google Maps Internal (Privat)" class="soft-input w-full px-3 py-2 text-xs bg-white">
                     </div>
 
-                    <button type="submit" id="f-submit-btn" class="tactile btn-azure w-full py-3 rounded-full text-xs font-bold">Simpan Listing</button>
+                    <button type="submit" id="f-submit-btn" class="tactile btn-azure w-full py-3 rounded-full text-xs font-bold">Simpan Listing ke Cloud</button>
                 </form>
 
                 <!-- TAB 3: PROFIL & WA -->
@@ -760,7 +766,7 @@
                         <input type="tel" id="p-wa" required placeholder="Nomor WhatsApp (628... atau 08...)" class="soft-input w-full px-3.5 py-2 text-xs font-semibold">
                         <p id="p-wa-preview" class="text-[11px] font-medium" style="color: var(--azure);"></p>
                         <input type="text" id="p-greet" placeholder="Pesan sapaan otomatis WA" class="soft-input w-full px-3.5 py-2 text-xs">
-                        <button type="submit" class="tactile btn-azure w-full py-2.5 rounded-full text-xs font-bold">Simpan Profil</button>
+                        <button type="submit" id="p-submit-btn" class="tactile btn-azure w-full py-2.5 rounded-full text-xs font-bold">Simpan Profil ke Cloud</button>
                     </form>
 
                     <div class="space-y-2.5 pb-5 border-b border-[rgba(20,86,240,0.10)]">
@@ -773,28 +779,28 @@
                         <div id="manage-links" class="space-y-1.5"></div>
                     </div>
 
-                    <form id="pin-change-form" class="space-y-2.5">
-                        <p class="text-[11px] font-bold uppercase" style="color: var(--azure);">Ubah PIN Keamanan (6 Digit)</p>
+                    <form id="pass-change-form" class="space-y-2.5">
+                        <p class="text-[11px] font-bold uppercase" style="color: var(--azure);">Ubah Password Login Supabase</p>
                         <div class="grid grid-cols-2 gap-2">
-                            <input type="password" id="pin-new" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="PIN Baru (6 angka)" class="soft-input px-3 py-2 text-xs">
-                            <input type="password" id="pin-confirm" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="Ulangi PIN" class="soft-input px-3 py-2 text-xs">
+                            <input type="password" id="pass-new" minlength="6" required placeholder="Password Baru (min 6)" class="soft-input px-3 py-2 text-xs">
+                            <input type="password" id="pass-confirm" minlength="6" required placeholder="Ulangi Password" class="soft-input px-3 py-2 text-xs">
                         </div>
-                        <button type="submit" class="tactile w-full py-2.5 rounded-full text-xs font-bold bg-[#EAF2FF]" style="color: var(--azure);">Simpan PIN Baru</button>
+                        <button type="submit" id="pass-submit-btn" class="tactile w-full py-2.5 rounded-full text-xs font-bold bg-[#EAF2FF]" style="color: var(--azure);">Simpan Password Baru</button>
                     </form>
                 </div>
 
                 <!-- TAB 4: BACKUP -->
                 <div id="agent-backup-tab" class="hidden space-y-4">
-                    <p class="text-xs leading-relaxed" style="color: var(--slate);">Export seluruh data listing, foto, profil, dan tautan ke file JSON atau Import kembali kapan saja.</p>
+                    <p class="text-xs leading-relaxed" style="color: var(--slate);">Export seluruh data live Cloud (listing, foto, catatan privat, profil, dan tautan) ke file JSON atau Import untuk menyinkronkan ke Supabase.</p>
                     <div class="grid grid-cols-2 gap-2.5">
                         <button type="button" data-action="export-json" class="tactile py-3 rounded-full text-xs font-bold bg-[#EAF2FF]" style="color: var(--azure);">Export JSON</button>
                         <label class="tactile py-3 rounded-full text-xs font-bold bg-[#EAF2FF] text-center cursor-pointer" style="color: var(--azure);">
-                            Import JSON
+                            Import ke Cloud
                             <input type="file" id="import-json-file" accept=".json,application/json" class="hidden">
                         </label>
                     </div>
                     <div id="reset-demo-box" class="pt-4 border-t border-[rgba(20,86,240,0.10)] flex items-center justify-between gap-2">
-                        <button type="button" data-action="ask-reset-demo" class="text-xs font-semibold text-red-600 underline">Reset Data Sampel</button>
+                        <button type="button" data-action="seed-samples" class="tactile px-3.5 py-2 rounded-full text-xs font-bold bg-[#EAF2FF]" style="color: var(--azure);">Isi 12 Data Sampel ke Supabase</button>
                         <button type="button" data-action="lock-agent" class="tactile px-4 py-2 rounded-full text-xs font-bold bg-[#0B1B3A] text-white">Kunci &amp; Keluar</button>
                     </div>
                 </div>
@@ -835,7 +841,7 @@
         </div>
     </div>
 
-    <!-- ==================== APPLICATION SCRIPT (100% COMPLETE) ==================== -->
+    <!-- ==================== APPLICATION SCRIPT (SUPABASE PRODUCTION) ==================== -->
     <script>
     (function () {
         'use strict';
@@ -843,74 +849,12 @@
         const $ = (id) => document.getElementById(id);
 
         // =====================================================================
-        // 1. SANDBOX-SAFE STORAGE (INDEXEDDB + LOCALSTORAGE + MEMORY FALLBACK)
+        // 1. SUPABASE PRODUCTION CLIENT CONFIGURATION
         // =====================================================================
-        const DB_NAME = 'KalbarHunianDB_v2';
-        const STORE_NAME = 'portfolio';
-        const DATA_KEY = 'state_v2';
-        let memoryFallback = null;
-
-        function openDB() {
-            return new Promise((resolve, reject) => {
-                try {
-                    if (!window.indexedDB) return reject(new Error('No IDB'));
-                    const req = window.indexedDB.open(DB_NAME, 1);
-                    req.onupgradeneeded = (e) => {
-                        const db = e.target.result;
-                        if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
-                    };
-                    req.onsuccess = () => resolve(req.result);
-                    req.onerror = () => reject(req.error);
-                } catch (err) { reject(err); }
-            });
-        }
-
-        async function loadState() {
-            try {
-                const db = await openDB();
-                const res = await new Promise((resolve) => {
-                    const tx = db.transaction(STORE_NAME, 'readonly');
-                    const r = tx.objectStore(STORE_NAME).get(DATA_KEY);
-                    r.onsuccess = () => resolve(r.result || null);
-                    r.onerror = () => resolve(null);
-                });
-                if (res) return res;
-            } catch (err) { /* fallback */ }
-            try {
-                const raw = window.localStorage.getItem(DATA_KEY);
-                if (raw) return JSON.parse(raw);
-            } catch (err) { /* fallback */ }
-            return memoryFallback;
-        }
-
-        async function saveState(data) {
-            memoryFallback = data;
-            try {
-                const db = await openDB();
-                await new Promise((resolve, reject) => {
-                    const tx = db.transaction(STORE_NAME, 'readwrite');
-                    tx.objectStore(STORE_NAME).put(data, DATA_KEY);
-                    tx.oncomplete = () => resolve(true);
-                    tx.onerror = () => reject(tx.error);
-                });
-            } catch (err) {
-                try { window.localStorage.setItem(DATA_KEY, JSON.stringify(data)); } catch (e) { /* memory only */ }
-            }
-        }
-
-        async function clearState() {
-            memoryFallback = null;
-            try {
-                const db = await openDB();
-                await new Promise((resolve) => {
-                    const tx = db.transaction(STORE_NAME, 'readwrite');
-                    tx.objectStore(STORE_NAME).delete(DATA_KEY);
-                    tx.oncomplete = () => resolve(true);
-                    tx.onerror = () => resolve(false);
-                });
-            } catch (err) { /* ignore */ }
-            try { window.localStorage.removeItem(DATA_KEY); } catch (err) { /* ignore */ }
-        }
+        const SUPABASE_URL = 'https://qiagcttzrbxlmuktolzf.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_iOTngnBfgtqdgoOVv6d6tw_cUCASs1X';
+        const STORAGE_BUCKET = 'property-photos';
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         // =====================================================================
         // 2. UTILITIES & OFFLINE-SAFE ARCHITECTURAL SVG GENERATOR
@@ -1016,7 +960,7 @@
             m.textContent = msg;
             t.classList.remove('hidden');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+            toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
         }
 
         function copyText(text, successMsg) {
@@ -1035,26 +979,29 @@
             document.body.removeChild(ta);
         }
 
-        function compressImage(file, maxSide, quality) {
+        function compressImageToBlob(file, maxSide, quality) {
             return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        let w = img.width, h = img.height;
-                        if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
-                        else if (h >= w && h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = w;
-                        canvas.height = h;
-                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                        resolve(canvas.toDataURL('image/jpeg', quality));
-                    };
-                    img.onerror = reject;
-                    img.src = ev.target.result;
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
+                    else if (h >= w && h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    canvas.toBlob((blob) => {
+                        if (blob) resolve(blob);
+                        else reject(new Error('Gagal kompres foto'));
+                    }, 'image/jpeg', quality);
                 };
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    reject(new Error('File gambar tidak valid'));
+                };
+                img.src = url;
             });
         }
 
@@ -1231,7 +1178,6 @@
             ];
 
             return {
-                pin: '123456',
                 profile: {
                     brand: 'KalbarHunian',
                     name: 'Rizky Hidayat',
@@ -1251,9 +1197,191 @@
         }
 
         // =====================================================================
-        // 5. RUNTIME STATE
+        // 5. SUPABASE SCHEMA MAPPING & CLOUD SYNC HELPERS
+        // =====================================================================
+        function rowToProperty(row, privMap) {
+            const rawSpecs = (row && row.specs && typeof row.specs === 'object') ? row.specs : {};
+            const priv = (privMap && privMap[row.id]) ? privMap[row.id] : {};
+            const badgeStr = String(row.badge || '').toLowerCase();
+            return {
+                id: row.id,
+                name: row.title || 'Perumahan',
+                category: row.category || 'KPR Subsidi',
+                status: row.status || 'Tersedia',
+                ready: typeof rawSpecs._ready === 'boolean' ? rawSpecs._ready : badgeStr.includes('ready'),
+                promo: typeof rawSpecs._promo === 'boolean' ? rawSpecs._promo : badgeStr.includes('promo'),
+                regionId: row.region || 'ptk-kota',
+                price: row.price || '',
+                credit: row.credit_info || '',
+                dp: row.dp_info || '',
+                banks: rawSpecs._banks || '',
+                specs: {
+                    tipe: rawSpecs.tipe || '',
+                    lt: rawSpecs.lt || '',
+                    lb: rawSpecs.lb || '',
+                    kt: rawSpecs.kt || '',
+                    km: rawSpecs.km || '',
+                    listrik: rawSpecs.listrik || '',
+                    air: rawSpecs.air || '',
+                    legal: rawSpecs.legal || '',
+                    carport: rawSpecs.carport || '',
+                    kondisi: rawSpecs.kondisi || ''
+                },
+                material: rawSpecs._material || '',
+                facilities: rawSpecs._facilities || '',
+                access: rawSpecs._access || '',
+                desc: row.description || '',
+                videoUrl: row.video_url || '',
+                photos: normPhotos(row.images, row.title),
+                privAddr: priv.private_address || '',
+                privMaps: priv.private_maps || '',
+                sortOrder: typeof row.sort_order === 'number' ? row.sort_order : 0
+            };
+        }
+
+        function propertyToRow(item, sortOrder) {
+            const s = item.specs || {};
+            return {
+                id: item.id,
+                title: item.name,
+                category: item.category || 'KPR Subsidi',
+                region: item.regionId || 'ptk-kota',
+                sub_area: getRegion(item.regionId).group,
+                price: item.price || '',
+                price_num: parseRupiahNum(item.price),
+                credit_info: item.credit || '',
+                dp_info: item.dp || '',
+                dp_num: parseRupiahNum(item.dp),
+                status: item.status || 'Tersedia',
+                badge: item.ready ? 'Ready Stock' : (item.promo ? 'Promo' : ''),
+                specs: {
+                    tipe: s.tipe || '',
+                    lt: s.lt || '',
+                    lb: s.lb || '',
+                    kt: s.kt || '',
+                    km: s.km || '',
+                    listrik: s.listrik || '',
+                    air: s.air || '',
+                    legal: s.legal || '',
+                    carport: s.carport || '',
+                    kondisi: s.kondisi || '',
+                    _ready: !!item.ready,
+                    _promo: !!item.promo,
+                    _banks: item.banks || '',
+                    _material: item.material || '',
+                    _facilities: item.facilities || '',
+                    _access: item.access || ''
+                },
+                description: item.desc || '',
+                video_url: item.videoUrl || '',
+                images: normPhotos(item.photos, item.name),
+                sort_order: typeof sortOrder === 'number' ? sortOrder : (item.sortOrder || 0)
+            };
+        }
+
+        async function fetchPrivateNotesMap() {
+            if (!authSession) return {};
+            const { data, error } = await sb.from('property_private_notes').select('*');
+            if (error || !Array.isArray(data)) return {};
+            const map = {};
+            data.forEach(r => { map[r.property_id] = r; });
+            return map;
+        }
+
+        async function loadCloudData(silent) {
+            try {
+                const { data: sessData } = await sb.auth.getSession();
+                authSession = sessData ? sessData.session : null;
+
+                const [setRes, propRes] = await Promise.all([
+                    sb.from('agent_settings').select('*').eq('id', 1).maybeSingle(),
+                    sb.from('properties').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false })
+                ]);
+
+                if (propRes.error) throw propRes.error;
+
+                if (!setRes.error && setRes.data) {
+                    const d = setRes.data;
+                    state.profile = {
+                        brand: d.brand_name || state.profile.brand,
+                        name: d.agent_name || state.profile.name,
+                        sub: d.agent_role || state.profile.sub,
+                        bio: d.bio || state.profile.bio,
+                        wa: d.wa_number || state.profile.wa,
+                        greet: d.wa_template || state.profile.greet,
+                        avatar: d.avatar_url || ''
+                    };
+                    state.customLinks = Array.isArray(d.links) ? d.links : [];
+                }
+
+                const privMap = authSession ? await fetchPrivateNotesMap() : {};
+                const rows = Array.isArray(propRes.data) ? propRes.data : [];
+                state.properties = rows.map(r => rowToProperty(r, privMap));
+
+                renderAllActiveViews();
+                if (!silent) { /* loaded cleanly */ }
+            } catch (err) {
+                console.error('Supabase load error:', err);
+                if (!state.properties.length) {
+                    state = createDefaultState();
+                    renderAllActiveViews();
+                }
+                if (!silent) showToast('Mode offline: menampilkan data lokal');
+            }
+        }
+
+        async function saveSettingsToCloud() {
+            const p = state.profile;
+            const payload = {
+                id: 1,
+                brand_name: p.brand,
+                agent_name: p.name,
+                agent_role: p.sub,
+                bio: p.bio,
+                wa_number: normalizeWa(p.wa),
+                wa_template: p.greet || '',
+                avatar_url: p.avatar || '',
+                links: state.customLinks || [],
+                updated_at: new Date().toISOString()
+            };
+            const { error } = await sb.from('agent_settings').upsert(payload, { onConflict: 'id' });
+            if (error) throw error;
+        }
+
+        async function savePropertyToCloud(item, sortOrder) {
+            const row = propertyToRow(item, sortOrder);
+            const { error: pErr } = await sb.from('properties').upsert(row, { onConflict: 'id' });
+            if (pErr) throw pErr;
+
+            const privPayload = {
+                property_id: item.id,
+                private_address: item.privAddr || '',
+                private_maps: item.privMaps || '',
+                updated_at: new Date().toISOString()
+            };
+            const { error: nErr } = await sb.from('property_private_notes').upsert(privPayload, { onConflict: 'property_id' });
+            if (nErr) throw nErr;
+        }
+
+        function setupRealtimeSync() {
+            try {
+                sb.channel('kalbarhunian-sync')
+                    .on('postgres_changes', { event: '*', schema: 'public', table: 'properties' }, () => {
+                        loadCloudData(true);
+                    })
+                    .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_settings' }, () => {
+                        loadCloudData(true);
+                    })
+                    .subscribe();
+            } catch (e) { /* ignore realtime errors */ }
+        }
+
+        // =====================================================================
+        // 6. RUNTIME STATE
         // =====================================================================
         let state = createDefaultState();
+        state.properties = []; // starts clean until Supabase responds
+        let authSession = null;
         let activeView = 'home';
         let catFilter = 'all';
         let catRegion = 'all';
@@ -1272,7 +1400,6 @@
         let pendingDelId = null;
         let captionUnitId = null;
         let captionTpl = 'wa';
-        let pinBuffer = '';
         let secretTapCount = 0;
         let secretTapTimer = null;
 
@@ -1284,8 +1411,19 @@
             );
         }
 
+        function renderAllActiveViews() {
+            renderHome();
+            if (activeView === 'catalog') renderCatalog();
+            if (activeView === 'regions') renderRegions();
+            if (activeView === 'consult') renderConsult();
+            if (authSession) {
+                renderManageList();
+                renderProfileTab();
+            }
+        }
+
         // =====================================================================
-        // 6. VIEW RENDERERS
+        // 7. VIEW RENDERERS
         // =====================================================================
         function switchView(view) {
             activeView = view;
@@ -1369,32 +1507,39 @@
 
             const deck = $('home-featured-deck');
             if (deck) {
-                deck.innerHTML = active.slice(0, 6).map(item => {
-                    const ph = normPhotos(item.photos, item.name);
-                    const isSub = item.category === 'KPR Subsidi';
-                    return `
-                    <article data-action="open-detail" data-id="${esc(item.id)}"
-                             class="prop-card snap-card w-[265px] shrink-0 overflow-hidden cursor-pointer tactile">
-                        <div class="relative aspect-[16/10] bg-[#E6F0FF] overflow-hidden">
-                            <img src="${esc(ph[0].src)}" alt="${esc(item.name)}" class="w-full h-full object-cover">
-                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white" style="background: ${isSub ? '#0EA5E9' : '#1456F0'};">${esc(item.category)}</span>
-                            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background: rgba(6,14,31,0.70);">${ph.length} Foto</span>
-                        </div>
-                        <div class="p-3.5 space-y-1.5">
-                            <p class="text-[11px] font-semibold truncate" style="color: var(--azure);">${esc(getRegion(item.regionId).name)}</p>
-                            <h3 class="font-display font-bold text-sm leading-snug truncate">${esc(item.name)}</h3>
-                            <div class="pt-1.5 border-t border-[rgba(20,86,240,0.08)] flex items-end justify-between gap-2">
-                                <div class="min-w-0">
-                                    <p class="font-display font-bold text-base">${esc(item.price)}</p>
-                                    <p class="text-[11px] truncate" style="color: var(--slate);">${esc(item.credit)}</p>
-                                </div>
-                                <span class="w-7 h-7 rounded-full bg-[#EAF2FF] flex items-center justify-center shrink-0" style="color: var(--azure);">
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6"/></svg>
-                                </span>
+                if (!active.length) {
+                    deck.innerHTML = `<div class="w-full bg-white rounded-[20px] p-5 border border-[rgba(20,86,240,0.10)] text-center space-y-2" style="box-shadow: var(--shadow-soft);">
+                        <p class="font-display font-bold text-sm">Katalog Unit Segera Hadir</p>
+                        <p class="text-[11px]" style="color: var(--slate);">Hubungi kami via WhatsApp untuk info stok perumahan terbaru hari ini.</p>
+                    </div>`;
+                } else {
+                    deck.innerHTML = active.slice(0, 6).map(item => {
+                        const ph = normPhotos(item.photos, item.name);
+                        const isSub = item.category === 'KPR Subsidi';
+                        return `
+                        <article data-action="open-detail" data-id="${esc(item.id)}"
+                                 class="prop-card snap-card w-[265px] shrink-0 overflow-hidden cursor-pointer tactile">
+                            <div class="relative aspect-[16/10] bg-[#E6F0FF] overflow-hidden">
+                                <img src="${esc(ph[0].src)}" alt="${esc(item.name)}" class="w-full h-full object-cover">
+                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white" style="background: ${isSub ? '#0EA5E9' : '#1456F0'};">${esc(item.category)}</span>
+                                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background: rgba(6,14,31,0.70);">${ph.length} Foto</span>
                             </div>
-                        </div>
-                    </article>`;
-                }).join('');
+                            <div class="p-3.5 space-y-1.5">
+                                <p class="text-[11px] font-semibold truncate" style="color: var(--azure);">${esc(getRegion(item.regionId).name)}</p>
+                                <h3 class="font-display font-bold text-sm leading-snug truncate">${esc(item.name)}</h3>
+                                <div class="pt-1.5 border-t border-[rgba(20,86,240,0.08)] flex items-end justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <p class="font-display font-bold text-base">${esc(item.price)}</p>
+                                        <p class="text-[11px] truncate" style="color: var(--slate);">${esc(item.credit)}</p>
+                                    </div>
+                                    <span class="w-7 h-7 rounded-full bg-[#EAF2FF] flex items-center justify-center shrink-0" style="color: var(--azure);">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6"/></svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>`;
+                    }).join('');
+                }
             }
 
             renderCustomLinksInto('home-links-sec', 'home-custom-links');
@@ -1580,7 +1725,7 @@
         }
 
         // =====================================================================
-        // 7. DETAIL SHEET + 15-PHOTO CAROUSEL + DARKROOM LIGHTBOX
+        // 8. DETAIL SHEET + 15-PHOTO CAROUSEL + DARKROOM LIGHTBOX
         // =====================================================================
         function syncDetailGallery() {
             const total = detPhotos.length || 1;
@@ -1789,7 +1934,7 @@
         }
 
         // =====================================================================
-        // 8. SECRET PIN LOCK, AGENT STUDIO & CAPTION GENERATOR
+        // 9. SUPABASE AUTH LOGIN, AGENT STUDIO & CAPTION GENERATOR
         // =====================================================================
         function openModal(id) {
             const m = $(id);
@@ -1808,36 +1953,35 @@
             pendingDelId = null;
         }
 
-        function openPinModal() {
-            pinBuffer = '';
-            updatePinDots();
-            if ($('pin-err')) $('pin-err').classList.add('hidden');
-            openModal('pin-modal');
-        }
+        async function openAgentGate() {
+            try {
+                const { data } = await sb.auth.getSession();
+                authSession = data ? data.session : null;
+            } catch (e) { authSession = null; }
 
-        function updatePinDots() {
-            document.querySelectorAll('#pin-dots .pin-dot').forEach((dot, i) => {
-                const filled = i < pinBuffer.length;
-                dot.style.backgroundColor = filled ? 'var(--azure)' : 'transparent';
-                dot.style.borderColor = filled ? 'var(--azure)' : '#CBD5E1';
-                dot.style.transform = filled ? 'scale(1.15)' : 'scale(1)';
-            });
-        }
-
-        function verifyPin() {
-            if (pinBuffer === String(state.pin || '123456')) {
-                closeModal('pin-modal');
-                renderManageList();
-                renderProfileTab();
-                switchAgentTab('list');
-                openModal('agent-modal');
-                showToast('Mode Agen Terbuka');
+            if (authSession) {
+                await openAgentStudio();
             } else {
-                if ($('pin-err')) $('pin-err').classList.remove('hidden');
-                const card = $('pin-card');
-                if (card) { card.classList.remove('pin-shake'); void card.offsetWidth; card.classList.add('pin-shake'); }
-                setTimeout(() => { pinBuffer = ''; updatePinDots(); }, 340);
+                if ($('auth-err')) $('auth-err').classList.add('hidden');
+                openModal('auth-modal');
+                setTimeout(() => { if ($('auth-email')) $('auth-email').focus(); }, 100);
             }
+        }
+
+        async function openAgentStudio() {
+            if ($('agent-email-badge')) {
+                $('agent-email-badge').textContent = (authSession && authSession.user && authSession.user.email) ? authSession.user.email : '';
+            }
+            const privMap = await fetchPrivateNotesMap();
+            state.properties.forEach(p => {
+                const pr = privMap[p.id] || {};
+                p.privAddr = pr.private_address || '';
+                p.privMaps = pr.private_maps || '';
+            });
+            renderManageList();
+            renderProfileTab();
+            switchAgentTab('list');
+            openModal('agent-modal');
         }
 
         function switchAgentTab(tab) {
@@ -1882,7 +2026,7 @@
             formPhotos = [];
             renderFormPhotoGrid();
             if ($('f-edit-bar')) $('f-edit-bar').classList.add('hidden');
-            if ($('f-submit-btn')) $('f-submit-btn').textContent = 'Simpan Listing';
+            if ($('f-submit-btn')) $('f-submit-btn').textContent = 'Simpan Listing ke Cloud';
         }
 
         function loadFormEdit(id) {
@@ -1913,13 +2057,14 @@
             formPhotos = normPhotos(p.photos, p.name).map(x => ({ ...x }));
             renderFormPhotoGrid();
             if ($('f-edit-bar')) $('f-edit-bar').classList.remove('hidden');
-            if ($('f-submit-btn')) $('f-submit-btn').textContent = 'Perbarui Listing';
+            if ($('f-submit-btn')) $('f-submit-btn').textContent = 'Perbarui Listing di Cloud';
             switchAgentTab('form');
         }
 
         function renderManageList() {
             const q = ($('manage-search') ? $('manage-search').value : '').toLowerCase().trim();
             const list = state.properties.filter(p => !q || p.name.toLowerCase().includes(q) || getRegion(p.regionId).name.toLowerCase().includes(q));
+            if ($('agent-empty-seed')) $('agent-empty-seed').classList.toggle('hidden', state.properties.length > 0);
             const el = $('manage-list');
             if (!el) return;
             el.innerHTML = list.map(p => {
@@ -2038,8 +2183,38 @@
             } catch (e) { /* ignore */ }
         }
 
+        async function seedSamplesToSupabase() {
+            if (!authSession) return showToast('Silakan login agen terlebih dahulu');
+            showToast('Mengirim 12 unit sampel ke Supabase...');
+            try {
+                const def = createDefaultState();
+                state.profile = def.profile;
+                state.customLinks = def.customLinks;
+                await saveSettingsToCloud();
+
+                const propRows = def.properties.map((p, idx) => propertyToRow(p, idx));
+                const { error: pErr } = await sb.from('properties').upsert(propRows, { onConflict: 'id' });
+                if (pErr) throw pErr;
+
+                const privRows = def.properties.map(p => ({
+                    property_id: p.id,
+                    private_address: p.privAddr || '',
+                    private_maps: p.privMaps || '',
+                    updated_at: new Date().toISOString()
+                }));
+                const { error: nErr } = await sb.from('property_private_notes').upsert(privRows, { onConflict: 'property_id' });
+                if (nErr) throw nErr;
+
+                await loadCloudData(true);
+                showToast('12 unit sampel berhasil diisi ke Cloud!');
+            } catch (err) {
+                console.error('Seed error:', err);
+                showToast('Gagal mengisi sampel: ' + (err.message || 'Cek koneksi'));
+            }
+        }
+
         // =====================================================================
-        // 9. CENTRALIZED EVENT DELEGATION (BOUND FIRST BEFORE STORAGE LOAD)
+        // 10. CENTRALIZED EVENT DELEGATION
         // =====================================================================
         function bindAllEvents() {
             document.addEventListener('click', async function (e) {
@@ -2174,29 +2349,28 @@
                     clearTimeout(secretTapTimer);
                     if (secretTapCount >= 5) {
                         secretTapCount = 0;
-                        openPinModal();
+                        openAgentGate();
                     } else {
                         secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 3000);
                     }
                     return;
                 }
 
-                if (act === 'pin-key') {
-                    if (pinBuffer.length >= 6) return;
-                    if ($('pin-err')) $('pin-err').classList.add('hidden');
-                    pinBuffer += el.getAttribute('data-key') || '';
-                    updatePinDots();
-                    if (pinBuffer.length === 6) setTimeout(verifyPin, 120);
+                if (act === 'toggle-auth-pass') {
+                    const inp = $('auth-pass');
+                    if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
                     return;
                 }
-                if (act === 'pin-back') { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); return; }
 
                 if (act === 'lock-agent') {
+                    try { await sb.auth.signOut(); } catch (err) { /* ignore */ }
+                    authSession = null;
+                    state.properties.forEach(p => { p.privAddr = ''; p.privMaps = ''; });
                     closeModal('agent-modal');
                     if (window.location.hash === '#agen') {
                         try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (err) { /* ignore */ }
                     }
-                    showToast('Mode Agen dikunci');
+                    showToast('Sesi Agen dikunci & keluar');
                     return;
                 }
 
@@ -2209,34 +2383,53 @@
                     if (i > 0 && i < formPhotos.length) { const [it] = formPhotos.splice(i, 1); formPhotos.unshift(it); renderFormPhotoGrid(); }
                     return;
                 }
+
                 if (act === 'toggle-status') {
                     const p = state.properties.find(x => x.id === id);
                     if (!p) return;
-                    p.status = p.status === 'Terjual' ? 'Tersedia' : 'Terjual';
-                    await saveState(state);
-                    renderManageList(); renderHome();
-                    if (activeView === 'catalog') renderCatalog();
-                    showToast('Status: ' + p.status);
+                    const nextStatus = p.status === 'Terjual' ? 'Tersedia' : 'Terjual';
+                    try {
+                        const { error } = await sb.from('properties').update({ status: nextStatus }).eq('id', id);
+                        if (error) throw error;
+                        p.status = nextStatus;
+                        renderManageList(); renderHome();
+                        if (activeView === 'catalog') renderCatalog();
+                        showToast('Status: ' + nextStatus);
+                    } catch (err) {
+                        showToast('Gagal mengubah status');
+                    }
                     return;
                 }
+
                 if (act === 'edit-unit') { loadFormEdit(id); return; }
                 if (act === 'ask-del') { pendingDelId = id; renderManageList(); return; }
                 if (act === 'confirm-del') {
-                    state.properties = state.properties.filter(x => x.id !== id);
-                    pendingDelId = null;
-                    await saveState(state);
-                    renderManageList(); renderHome();
-                    if (activeView === 'catalog') renderCatalog();
-                    showToast('Listing dihapus');
+                    try {
+                        const { error } = await sb.from('properties').delete().eq('id', id);
+                        if (error) throw error;
+                        state.properties = state.properties.filter(x => x.id !== id);
+                        pendingDelId = null;
+                        renderManageList(); renderHome();
+                        if (activeView === 'catalog') renderCatalog();
+                        showToast('Listing dihapus dari Cloud');
+                    } catch (err) {
+                        showToast('Gagal menghapus listing');
+                    }
                     return;
                 }
+
                 if (act === 'clear-avatar') {
-                    state.profile.avatar = '';
-                    await saveState(state);
-                    renderProfileTab(); renderHome();
-                    showToast('Foto profil dihapus');
+                    try {
+                        state.profile.avatar = '';
+                        await saveSettingsToCloud();
+                        renderProfileTab(); renderHome();
+                        showToast('Foto profil dihapus');
+                    } catch (err) {
+                        showToast('Gagal menghapus foto profil');
+                    }
                     return;
                 }
+
                 if (act === 'add-link') {
                     const title = $('l-title') ? $('l-title').value.trim() : '';
                     const url = $('l-url') ? $('l-url').value.trim() : '';
@@ -2244,45 +2437,73 @@
                     state.customLinks.push({ id: 'lk-' + Date.now(), title, url });
                     if ($('l-title')) $('l-title').value = '';
                     if ($('l-url')) $('l-url').value = '';
-                    await saveState(state); renderHome(); renderProfileTab();
-                    if (activeView === 'consult') renderConsult();
-                    showToast('Tautan ditambahkan');
+                    try {
+                        await saveSettingsToCloud();
+                        renderHome(); renderProfileTab();
+                        if (activeView === 'consult') renderConsult();
+                        showToast('Tautan disimpan ke Cloud');
+                    } catch (err) {
+                        showToast('Gagal menyimpan tautan');
+                    }
                     return;
                 }
+
                 if (act === 'del-link') {
                     state.customLinks = state.customLinks.filter(x => x.id !== id);
-                    await saveState(state); renderHome(); renderProfileTab();
-                    if (activeView === 'consult') renderConsult();
-                    showToast('Tautan dihapus');
+                    try {
+                        await saveSettingsToCloud();
+                        renderHome(); renderProfileTab();
+                        if (activeView === 'consult') renderConsult();
+                        showToast('Tautan dihapus');
+                    } catch (err) {
+                        showToast('Gagal menghapus tautan');
+                    }
                     return;
                 }
+
                 if (act === 'export-json') {
                     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
                     const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a'); a.href = url; a.download = 'kalbarhunian-backup.json';
+                    const a = document.createElement('a'); a.href = url; a.download = 'kalbarhunian-cloud-backup.json';
                     document.body.appendChild(a); a.click(); document.body.removeChild(a);
                     URL.revokeObjectURL(url); showToast('Backup JSON diunduh');
                     return;
                 }
-                if (act === 'ask-reset-demo') {
-                    if ($('reset-demo-box')) {
-                        $('reset-demo-box').innerHTML = '<div class="flex items-center gap-2"><button type="button" data-action="confirm-reset-demo" class="tactile px-3.5 py-2 rounded-full text-xs font-bold bg-red-600 text-white">Ya, Reset</button><button type="button" data-action="cancel-reset-demo" class="tactile px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F0F6FF]">Batal</button></div>';
-                    }
+
+                if (act === 'seed-samples') {
+                    await seedSamplesToSupabase();
                     return;
                 }
-                if (act === 'cancel-reset-demo') {
-                    if ($('reset-demo-box')) {
-                        $('reset-demo-box').innerHTML = '<button type="button" data-action="ask-reset-demo" class="text-xs font-semibold text-red-600 underline">Reset Data Sampel</button><button type="button" data-action="lock-agent" class="tactile px-4 py-2 rounded-full text-xs font-bold bg-[#0B1B3A] text-white">Kunci &amp; Keluar</button>';
+            });
+
+            // Auth Login Form
+            if ($('auth-form')) $('auth-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = $('auth-email') ? $('auth-email').value.trim() : '';
+                const password = $('auth-pass') ? $('auth-pass').value : '';
+                const errEl = $('auth-err');
+                const btn = $('auth-submit-btn');
+                if (errEl) errEl.classList.add('hidden');
+                if (btn) { btn.disabled = true; btn.textContent = 'Memeriksa akun...'; }
+
+                try {
+                    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+                    if (error) throw error;
+                    authSession = data.session;
+                    closeModal('auth-modal');
+                    await openAgentStudio();
+                    showToast('Mode Agen Terbuka');
+                } catch (err) {
+                    if (errEl) {
+                        errEl.textContent = (err.message === 'Invalid login credentials')
+                            ? 'Email atau password salah. Coba lagi.'
+                            : (err.message || 'Gagal login ke Supabase.');
+                        errEl.classList.remove('hidden');
                     }
-                    return;
-                }
-                if (act === 'confirm-reset-demo') {
-                    state = createDefaultState();
-                    await clearState();
-                    renderHome(); renderManageList(); renderProfileTab();
-                    if (activeView === 'catalog') renderCatalog();
-                    showToast('Data sampel dipulihkan');
-                    return;
+                    const card = $('auth-card');
+                    if (card) { card.classList.remove('pin-shake'); void card.offsetWidth; card.classList.add('pin-shake'); }
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = 'Masuk ke Agent Studio'; }
                 }
             });
 
@@ -2328,16 +2549,29 @@
                 if (idx !== null && formPhotos[idx]) formPhotos[idx].label = e.target.value;
             });
 
+            // Avatar Upload to Supabase Storage
             if ($('p-avatar-file')) $('p-avatar-file').addEventListener('change', async (e) => {
                 const f = e.target.files && e.target.files[0];
-                if (!f) return;
-                try {
-                    state.profile.avatar = await compressImage(f, 360, 0.82);
-                    await saveState(state);
-                    renderProfileTab(); renderHome();
-                    showToast('Foto profil diperbarui');
-                } catch (err) { showToast('Gagal memproses foto'); }
                 e.target.value = '';
+                if (!f) return;
+                showToast('Mengunggah foto profil ke Cloud...');
+                try {
+                    const blob = await compressImageToBlob(f, 360, 0.82);
+                    const path = 'avatars/agent-' + Date.now() + '.jpg';
+                    const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, blob, {
+                        contentType: 'image/jpeg',
+                        upsert: true
+                    });
+                    if (error) throw error;
+                    const { data: pub } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+                    state.profile.avatar = pub.publicUrl;
+                    await saveSettingsToCloud();
+                    renderProfileTab(); renderHome();
+                    showToast('Foto profil diperbarui di Cloud');
+                } catch (err) {
+                    console.error('Avatar upload error:', err);
+                    showToast('Gagal mengunggah foto profil');
+                }
             });
 
             if ($('consult-form')) $('consult-form').addEventListener('submit', (e) => {
@@ -2349,26 +2583,45 @@
                 window.open(waUrl(full), '_blank', 'noopener,noreferrer');
             });
 
+            // Unit Photos Upload to Supabase Storage
             if ($('f-photo-file')) $('f-photo-file').addEventListener('change', async (e) => {
                 const files = Array.from(e.target.files || []);
+                e.target.value = '';
                 if (!files.length) return;
                 const rem = MAX_PHOTOS - formPhotos.length;
-                if (rem <= 0) { showToast('Maksimal 15 foto per unit'); e.target.value = ''; return; }
+                if (rem <= 0) { showToast('Maksimal 15 foto per unit'); return; }
                 const batch = files.slice(0, rem);
-                showToast('Memproses ' + batch.length + ' foto...');
-                for (const f of batch) {
+                showToast('Mengunggah ' + batch.length + ' foto ke Cloud...');
+                let uploadedCount = 0;
+                for (let i = 0; i < batch.length; i++) {
                     try {
-                        const dataUrl = await compressImage(f, 1080, 0.78);
-                        formPhotos.push({ src: dataUrl, label: formPhotos.length === 0 ? 'Fasad Depan' : 'Foto ' + (formPhotos.length + 1) });
-                    } catch (err) { /* skip */ }
+                        const blob = await compressImageToBlob(batch[i], 1080, 0.78);
+                        const fileName = 'units/unit-' + Date.now() + '-' + i + '.jpg';
+                        const { error } = await sb.storage.from(STORAGE_BUCKET).upload(fileName, blob, {
+                            contentType: 'image/jpeg',
+                            upsert: false
+                        });
+                        if (error) throw error;
+                        const { data: pub } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(fileName);
+                        formPhotos.push({
+                            src: pub.publicUrl,
+                            label: formPhotos.length === 0 ? 'Fasad Depan' : 'Foto ' + (formPhotos.length + 1)
+                        });
+                        uploadedCount++;
+                        renderFormPhotoGrid();
+                    } catch (err) {
+                        console.error('Photo upload error:', err);
+                    }
                 }
-                renderFormPhotoGrid();
-                showToast('Foto ditambahkan');
-                e.target.value = '';
+                showToast(uploadedCount ? (uploadedCount + ' foto tersimpan di Cloud') : 'Gagal mengunggah foto');
             });
 
+            // Save Property to Supabase
             if ($('prop-form')) $('prop-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
+                const btn = $('f-submit-btn');
+                if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan ke Cloud...'; }
+
                 const editId = $('f-id') ? $('f-id').value : '';
                 const name = $('f-name') ? $('f-name').value.trim() : '';
                 const photos = formPhotos.length
@@ -2378,8 +2631,9 @@
                 ['tipe', 'lt', 'lb', 'kt', 'km', 'listrik', 'air', 'legal', 'carport', 'kondisi'].forEach(k => {
                     specs[k] = $('f-' + k) ? $('f-' + k).value.trim() : '';
                 });
+                const newId = editId || ('KH-' + String(Date.now()).slice(-4));
                 const item = {
-                    id: editId || ('KH-' + String(state.properties.length + 1).padStart(2, '0')),
+                    id: newId,
                     name, category: $('f-category').value, status: $('f-status').value,
                     ready: $('f-ready').checked, promo: $('f-promo').checked, regionId: $('f-region').value,
                     price: $('f-price').value.trim(), credit: $('f-credit').value.trim(),
@@ -2389,27 +2643,31 @@
                     desc: $('f-desc').value.trim(), privAddr: $('f-priv-addr').value.trim(),
                     privMaps: $('f-priv-maps').value.trim(), photos
                 };
-                if (editId) {
-                    const idx = state.properties.findIndex(x => x.id === editId);
-                    if (idx !== -1) state.properties[idx] = item;
-                    showToast('Listing diperbarui');
-                } else {
-                    state.properties.unshift(item);
-                    showToast('Listing ditambahkan');
+
+                try {
+                    await savePropertyToCloud(item, 0);
+                    await loadCloudData(true);
+                    resetForm();
+                    if ($('agent-saved-banner')) {
+                        $('agent-saved-banner').classList.remove('hidden');
+                        if ($('saved-caption-btn')) $('saved-caption-btn').setAttribute('data-id', item.id);
+                        if ($('saved-link-btn')) $('saved-link-btn').setAttribute('data-id', item.id);
+                    }
+                    switchAgentTab('list');
+                    showToast(editId ? 'Listing diperbarui di Cloud' : 'Listing ditambahkan ke Cloud');
+                } catch (err) {
+                    console.error('Save property error:', err);
+                    showToast('Gagal menyimpan: ' + (err.message || 'Cek koneksi'));
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = editId ? 'Perbarui Listing di Cloud' : 'Simpan Listing ke Cloud'; }
                 }
-                await saveState(state);
-                resetForm(); renderHome(); renderManageList();
-                if (activeView === 'catalog') renderCatalog();
-                if ($('agent-saved-banner')) {
-                    $('agent-saved-banner').classList.remove('hidden');
-                    if ($('saved-caption-btn')) $('saved-caption-btn').setAttribute('data-id', item.id);
-                    if ($('saved-link-btn')) $('saved-link-btn').setAttribute('data-id', item.id);
-                }
-                switchAgentTab('list');
             });
 
+            // Save Profile to Supabase
             if ($('profile-form')) $('profile-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
+                const btn = $('p-submit-btn');
+                if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
                 state.profile = {
                     ...state.profile,
                     brand: $('p-brand').value.trim(),
@@ -2419,24 +2677,40 @@
                     wa: normalizeWa($('p-wa').value),
                     greet: $('p-greet').value.trim()
                 };
-                await saveState(state);
-                renderHome();
-                showToast('Profil & WA disimpan');
+                try {
+                    await saveSettingsToCloud();
+                    renderHome();
+                    showToast('Profil & WA disimpan ke Cloud');
+                } catch (err) {
+                    showToast('Gagal menyimpan profil');
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = 'Simpan Profil ke Cloud'; }
+                }
             });
 
-            if ($('pin-change-form')) $('pin-change-form').addEventListener('submit', async (e) => {
+            // Change Supabase Password
+            if ($('pass-change-form')) $('pass-change-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const p1 = $('pin-new').value.trim();
-                const p2 = $('pin-confirm').value.trim();
-                if (!/^\d{6}$/.test(p1)) return showToast('PIN harus 6 digit angka');
-                if (p1 !== p2) return showToast('Konfirmasi PIN tidak cocok');
-                state.pin = p1;
-                await saveState(state);
-                $('pin-new').value = '';
-                $('pin-confirm').value = '';
-                showToast('PIN berhasil diubah');
+                const p1 = $('pass-new').value;
+                const p2 = $('pass-confirm').value;
+                if (p1.length < 6) return showToast('Password minimal 6 karakter');
+                if (p1 !== p2) return showToast('Konfirmasi password tidak cocok');
+                const btn = $('pass-submit-btn');
+                if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+                try {
+                    const { error } = await sb.auth.updateUser({ password: p1 });
+                    if (error) throw error;
+                    $('pass-new').value = '';
+                    $('pass-confirm').value = '';
+                    showToast('Password login berhasil diubah');
+                } catch (err) {
+                    showToast('Gagal ubah password: ' + (err.message || ''));
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = 'Simpan Password Baru'; }
+                }
             });
 
+            // Import JSON directly to Supabase
             if ($('import-json-file')) $('import-json-file').addEventListener('change', (e) => {
                 const f = e.target.files && e.target.files[0];
                 if (!f) return;
@@ -2445,27 +2719,46 @@
                     try {
                         const parsed = JSON.parse(ev.target.result);
                         if (parsed && parsed.profile && Array.isArray(parsed.properties)) {
-                            state = parsed;
-                            if (!state.pin) state.pin = '123456';
-                            await saveState(state);
-                            renderHome(); renderManageList(); renderProfileTab();
-                            if (activeView === 'catalog') renderCatalog();
-                            showToast('Backup JSON dipulihkan');
+                            showToast('Mengimpor data ke Cloud...');
+                            state.profile = parsed.profile;
+                            state.customLinks = Array.isArray(parsed.customLinks) ? parsed.customLinks : [];
+                            await saveSettingsToCloud();
+
+                            if (parsed.properties.length) {
+                                const propRows = parsed.properties.map((p, idx) => propertyToRow(p, idx));
+                                const { error: pErr } = await sb.from('properties').upsert(propRows, { onConflict: 'id' });
+                                if (pErr) throw pErr;
+
+                                const privRows = parsed.properties.map(p => ({
+                                    property_id: p.id,
+                                    private_address: p.privAddr || '',
+                                    private_maps: p.privMaps || '',
+                                    updated_at: new Date().toISOString()
+                                }));
+                                const { error: nErr } = await sb.from('property_private_notes').upsert(privRows, { onConflict: 'property_id' });
+                                if (nErr) throw nErr;
+                            }
+
+                            await loadCloudData(true);
+                            showToast('Backup JSON berhasil diimpor ke Cloud');
                         } else showToast('Format JSON tidak valid');
-                    } catch (err) { showToast('Gagal membaca file JSON'); }
+                    } catch (err) {
+                        console.error('Import error:', err);
+                        showToast('Gagal mengimpor file JSON');
+                    }
                 };
                 r.readAsText(f);
                 e.target.value = '';
             });
 
             window.addEventListener('hashchange', () => {
-                if (window.location.hash === '#agen') openPinModal();
+                if (window.location.hash === '#agen') openAgentGate();
                 else if (window.location.hash.startsWith('#unit=')) checkDeepLink();
             });
         }
 
         // =====================================================================
-        // 10. INIT APP (BIND EVENTS FIRST -> RENDER -> LOAD STORAGE)
+        // 11. INIT APP (BIND EVENTS FIRST -> RENDER -> LOAD CLOUD -> REALTIME)
         // =====================================================================
         async function initApp() {
             bindAllEvents();
@@ -2473,14 +2766,10 @@
             renderFormPhotoGrid();
             switchView('home');
 
-            const saved = await loadState();
-            if (saved && saved.profile && Array.isArray(saved.properties)) {
-                state = saved;
-                if (!state.pin) state.pin = '123456';
-                renderHome();
-            }
+            await loadCloudData(false);
+            setupRealtimeSync();
 
-            if (window.location.hash === '#agen') openPinModal();
+            if (window.location.hash === '#agen') openAgentGate();
             else checkDeepLink();
         }
 
